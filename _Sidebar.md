@@ -32,4 +32,5 @@
     5. [[Read count simulation|Manual#85-read-count-simulation]]
 9. [[Getting help|Manual#9-getting-help]]
 10. [[References|Manual#8-references]]
-11. [[Older versions of the manual|ManualOlderVersions]]
+
+[[Older versions of the manual|Older-versions]]

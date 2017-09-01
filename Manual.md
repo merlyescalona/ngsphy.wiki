@@ -1,17 +1,12 @@
-NGSphy documentation: v 1.0.0
+[NGSphy](http://github.com/merlyescalona/ngsphy) documentation: v 1.0.0
 
-[http://github.com/merlyescalona/ngsphy](http://github.com/merlyescalona/ngsphy)
-
-© 2017 Merly Escalona <merlyescalona@uvigo.es>, Sara Rocha, David Posada
+© 2017 Merly Escalona (<merlyescalona@uvigo.es>), Sara Rocha, David Posada
 
 University of Vigo, Spain, http://darwin.uvigo.es
-
-
 
 # 1. About NGSphy
 
 NGSphy is a Python open-source tool for the genome-wide simulation of NGS data (read counts or Illumina reads) obtained from thousands of gene families evolving under a common species tree, with multiple haploid and/or diploid individuals per species, where sequencing coverage (depth) heterogeneity can vary among species, individuals and loci, including off-target or uncaptured loci.
-
 
 # 2. Citation
 
@@ -71,7 +66,7 @@ NGSphy has been developed for Linux/MAC environments with Python `2.7`.
 
 ## 4.2 NGSphy
 
-To install NGSphy you need to clone its git repository and download the required third-party software ([Section 4.3](#4.3-third--party-software)):
+To install NGSphy you need to clone its git repository and download the required third-party software ([Section 4.3](#43-third-party-software)):
 
 ```
 # 1. Clone NGSphy repository
@@ -1156,7 +1151,7 @@ reads
 ```
 
 
-## 7.8. Files
+## 7.8. Other files
 
 ### 7.8.1. Running times file
 
@@ -1224,15 +1219,15 @@ With NGSphy you can generate:
     - on-target loci not captured
     - taxon-specific variation
 
-## 8.5. Third-party software involved
+## 8.3. Third-party software involved
 
-### 8.5.3. ART
+### 8.3.1. ART
 
 > Huang W, Li L, Myers JR, and Marth, GT (2012) ART: a next-generation sequencing read simulator. Bioinformatics  28 (4): 593-594
 
 ART (http://www.niehs.nih.gov/research/resources/software/biostatistics/art/) is a set of simulation tools to generate synthetic next-generation sequencing reads. ART simulates sequencing reads by mimicking real sequencing process with empirical error models or quality profiles summarized from large recalibrated sequencing data. ART can also simulate reads using user own read error model or quality profiles. ART supports simulation of single-end, paired-end/mate-pair reads of three major commercial next-generation sequencing platforms: Illumina’s Solexa, Roche’s 454 and Applied Biosystems’ SOLiD. ART can be used to test or benchmark a variety of method or tools for next-generation sequencing data analysis, including read alignment, de novo assembly, SNP and structural variation discovery. ART outputs reads in the FASTQ format, and alignments in the ALN format. ART can also generate alignments in the SAM alignment or UCSC BED file format.
 
-### 8.5.2. INDELible
+### 8.3.2. INDELible
 
 > William Fletcher and Ziheng Yang  (2009) INDELible: A flexible simulator of biological sequence evolution. Molecular Biology and Evolution. 26 (8): 1879–88. doi:10.1093/molbev/msp098
 
@@ -1240,13 +1235,13 @@ INDELible (http://abacus.gene.ucl.ac.uk/software/indelible/) is an application f
 
 Nucleotide simulations may use the general unrestricted model or the general time reversible model and its derivatives, and amino-acid simulations can be conducted using fifteen different empirical rate matrices. Substitution rate heterogeneity can be modelled via the continuous and discrete gamma distributions, with or without a proportion of invariant sites. INDELible can also simulate under non-homogenous and non-stationary conditions where evolutionary models are permitted to change across a phylogeny. Unique among indel simulation programs, INDELible offers the ability to simulate using codon models that exhibit nonsynonymous/synonymous rate ratio heterogeneity among sites and/or lineages.
 
-### 8.5.1. SimPhy
+### 8.3.3. SimPhy
 
 > Diego Mallo, Leonardo De Oliveira Martins and David Posada (2015). SimPhy : Phylogenomic Simulation of Gene, Locus, and Species Trees. Systematic Biology., November, syv082. doi:10.1093/sysbio/syv082
 
 SimPhy (https://github.com/adamallo/simphy) is a program for the simulation of gene family evolution under incomplete lineage sorting (ILS), gene duplication and loss (GDL), replacing horizontal gene transfer (HGT) and gene conversion (GC). SimPhy simulates species, locus and gene trees with different levels of rate heterogeneity, and uses INDELible to evolve nucleotide/codon/aminoacid sequences along the gene trees. The input for SimPhy are the simulation parameter values, which can be fixed or sampled from user-defined statistical distributions. The output consists of sequence alignments and a relational database that facilitate posterior analyses.
 
-## 8.6. NGSphy workflow
+## 8.4. NGSphy workflow
 
 ![NGSphy workflow](img/ngsphy.workflow.png)
 
@@ -1260,7 +1255,7 @@ Afterwards, the coverage variation matrices will be computed according to the pa
 For the Illumina reads, program calls out ART, the NGS simulator, with the parameters established in the settings file and generates reads from the previously generated individuals. Resulting files depend on the settings introduced, and they are files related to the execution of  the ART processes (scripts and text files), and the output of such processes (ALN, BAM and/or FASTQ files).
 For read counts, two scenarios are simultaneously computed, with and without errors.
 
-## 8.7. Read count simulation
+## 8.5. Read count simulation
 The read count approach is based on the assumption (Ritz et al., 2011) that the sequencing process is uniform in generating short reads from the target genome, and that the number of reads mapped to a region is expected to be proportional to the number of times the region appears in a DNA sample (Ji and Chen, 2015). Read counts are produced under a user-defined error rate. First, the variable sites (regarding the reference sequences) are identified. Then, coverage for each position is sampled from a Negative Binomial distribution whose mean and overdispersion parameter are the sampled coverage for the specific locus and individual. For diploid individuals, coverage is further splitted among chromosomes with equal probability. Genotype likelihoods for every site are computed as in GATK (McKenna et al 2010) (see also Korneliussen et al. 2014). The output is a set of VCF files, one per locus.
 
 # 9. Getting help

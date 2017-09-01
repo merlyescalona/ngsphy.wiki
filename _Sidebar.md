@@ -1,3 +1,4 @@
+[[Manual|Manual]]
 1. [[About NGSphy|Manual#1-about-simphy]]
 2. [[Citation|Manual#2-citation]]
 3. [[Input/output files|Manual#3-inputoutput-files]]
@@ -31,3 +32,4 @@
     5. [[Read count simulation|Manual#85-read-count-simulation]]
 9. [[Getting help|Manual#9-getting-help]]
 10. [[References|Manual#8-references]]
+11. [[Older versions of the manual|ManualOlderVersions]]

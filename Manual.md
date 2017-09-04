@@ -1,4 +1,4 @@
-[NGSphy](http://github.com/merlyescalona/ngsphy) documentation: v 20170901
+[NGSphy](http://github.com/merlyescalona/ngsphy) documentation: v 20170904
 
 © 2017 Merly Escalona (<merlyescalona@uvigo.es>), Sara Rocha, David Posada
 
@@ -66,7 +66,8 @@ NGSphy has been developed for Linux/MAC environments with Python `2.7`.
 
 ## 4.2 NGSphy
 
-To install NGSphy you need to clone its git repository and download the required third-party software ([Section 4.3](#43-third-party-software)):
+To install NGSphy you need to:
+- clone its git repository and download the required third-party software ([Section 4.3](#43-third-party-software)):
 
 ```
 # 1. Clone NGSphy repository
@@ -77,6 +78,13 @@ cd ngsphy/dist
 tar -xzvf dist/ngsphy-XXX.gz
 cd ngsphy-XXX
 sudo python setup.py install
+```
+
+- or install NGSphy through `pip` and download the required third-party software ([Section 4.3](#43-third-party-software)):
+
+```
+sudo pip install ngsphy # if user has sudoer permissions
+# pip install --user ngpshy # if user does not have permissions as sudoer
 ```
 
 ## 4.3 Third-party software

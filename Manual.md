@@ -72,19 +72,28 @@ To install NGSphy you need to:
 ```
 # 1. Clone NGSphy repository
 git clone https://github.com/merlyescalona/ngsphy.git
-# 2. Move to ngsphy/dist folder
-cd ngsphy/dist
-# 3. Extract files and install version XXX:
-tar -xzvf dist/ngsphy-XXX.gz
-cd ngsphy-XXX
+# 2. Move to ngsphy folder
+cd ngsphy
+# 3. Extract files and install
 sudo python setup.py install
 ```
 
 - or install NGSphy through `pip` and download the required third-party software ([Section 4.3](#43-third-party-software)):
 
+[![PyPI version](https://badge.fury.io/py/ngsphy.svg)](https://badge.fury.io/py/ngsphy)
+
 ```
 sudo pip install ngsphy # if user has sudoer permissions
 # pip install --user ngpshy # if user does not have permissions as sudoer
+```
+
+This should allow the user to call `ngsphy` executable. In case this does not happen:
+
+```
+# 1. go to the scripts folder
+cd ngsphy/scripts
+# 2. modify the execution permissions
+chmod +x ngsphy
 ```
 
 ## 4.3 Third-party software
@@ -130,17 +139,33 @@ Once the software is downloaded:
 cd /path/to/indelible-download
 # 2. Extract file from the compressed file.
 tar -xvzf INDELibleV1.03.tar.gz
-# 3. Change current directory to INDELible's source code folder
-cd /path/to/indelible-download/indelible/src/
 ```
-2. Include the following line at to the top of MersenneTwister.h file.
-```
-#include <unistd.h>
-```
-3. Compile INDELible using:
-```
-g++ -o indelible indelible.cpp -lm
-```
+    - (a) If you want to compile from source:
+        1. Move to the source folder:
+        ```
+        # 3a. Move to the source folder
+        cd INDELibleV1.03/src/
+        ```
+        2. Include the following line at to the top of MersenneTwister.h file.
+        ```
+        #include <unistd.h>
+        ```
+        3. Compile INDELible using:
+        ```
+        # 4a.Compile
+        g++ -o indelible indelible.cpp -lm
+        ```
+    - (b) If you want to use the binaries directly :
+    ```
+    # This is an example for MacOS
+    # 3b. Move to the binaries folder
+    cd INDELibleV1.03/bin/
+    # 4b. Rename the binary (for proper NGSphy execution)
+    mv indelible_1.03_OSX_intel indelible
+    # 5b. Modified execution permissions
+    chmod +x indelible
+    ```
+
 
 ### 4.3.3. Modified INDELible (NGSphy version)
 This is version of INDELible we have modified to allow the use a given ancestral sequence at the root. It can be obtained from cloning its repository:
@@ -149,7 +174,7 @@ This is version of INDELible we have modified to allow the use a given ancestral
 # 1. Clone the repository
 git clone https://github.com/merlyescalona/indelible.git
 # 2. Change directory to indelible-ngsphy source code folder.
-cd indelible-ngsphy/src/
+cd indelible-ngsphy/
 # 3. Compile
 make
 ```
@@ -165,20 +190,22 @@ git clone https://github.com/adamallo/SimPhy.git
 ## 4.4. Adding NGSphy and third-party software to the path
 Once all software has been installed, it must be added to the path.
 
-First you have to add the lines below to the  `~/.bashrc` file to keep the changes permanently.
+First you have to add the lines below to the  `~/.bashrc` (or `~/.bash_profile` according to user's environment) file to keep the changes permanently.
 
 ```
-ARTpath="/path/to/art/executable"
-INDELIBLEpath="/path/to/indelible/executable"
-INDELIBLENPpath="/path/to/indelible-ngsphy/executable"
-NGSPHYpath="/path/to/ngsphy/executable"
-export PATH="$ARTpath:$INDELIBLEpath:$INDELIBLENPpath:$NGSPHYpath:$PATH"
+ART="/path/to/art/executable"
+INDELIBLE="/path/to/indelible/executable"
+INDELIBLENP="/path/to/indelible-ngsphy/executable"
+NGSPHY="/path/to/ngsphy/scripts/"
+SIMPHY="/path/to/simphy/executable"
+export PATH="$ART:$INDELIBLE:$INDELIBLENP:$NGSPHY:$SIMPHY:$PATH"s
 ```
 
 Apply changes:
 
 ```
 source ~/.bashrc
+# source ~/.bash_profile
 ```
 
 # 5. Usage
@@ -212,6 +239,8 @@ ngsphy
 ```
 ngsphy -s my_settings.txt
 ```
+
+> **NOTE**: Example of the settings file can be found under the  `data/settings` folder in the NGSphy source.
 
 # 6. The settings file
 
@@ -400,6 +429,8 @@ For example, one sequence alignment for each gene tree, saved in files with `dat
 [NGSPHYEVOLVE]​ ​ dataset
 ```
 
+> **NOTE**: Example of the modified INDELible control files can be found under the  `data/indelible` folder in the NGSphy source.
+
 ### 6.2.6. Single gene-tree file  format and labeling
 
 Single gene trees in Newick format should have specific tip labels. Tips must follow a  specific format in order to be managed by NGSphy. This format indicates species, locus and individual with the scheme (`X_Y_Z`) where:
@@ -502,7 +533,7 @@ NB:100,10
     - purpose: variation of expected coverage between individuals.
     - type: fixed value or statistical [distribution](#632-statistical-distributions).
 - **`offtarget [optional]`**
-    - purpose: related to targeted-sequencing experiments; percentage of loci that will be considered off-target (captured and sequenced but not originally targeted); expected coverage will be 1% of the experiment-wide.
+    - purpose: related to targeted-sequencing experiments; percentage of loci that will be considered off-target (captured and sequenced but not originally targeted); expected coverage will be a proportion of the sampled coverage.
     - type: 1 pair (`proportionLoci`, `proportionCoverage`).
     - values:
         - **proportionLoci**: number (float)  in the closed interval `[0,1]`.

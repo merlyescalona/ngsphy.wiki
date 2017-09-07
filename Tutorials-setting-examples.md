@@ -1,8 +1,8 @@
-# Tutorials: Setting file examples
+# 1. Read counts from a single gene tree
 
-## 1. Read counts from a single gene tree
-
-This example can be found under the `ngsphy/data/settings/` folder with the name `ngsphy.settings.1.txt`.
+Here, the user will generate read counts from a single gene tree.  The read counts
+will have `0.1` of sequencing error and the expected coverage of the read counts is `100x`.
+On purpose, reference allele file was not added, by default the reference allele is the one with the label `1_0_0`. Output will be stored in the current working directory.
 
 ```
 [general]
@@ -22,11 +22,9 @@ environment=bash
 running_times=off
 threads=2
 ```
+*This example can be found under the `ngsphy/data/settings/` folder with the name `ngsphy.settings.1.txt`*
 
-Here, the user will generate read counts from a single gene tree.  The read counts
-will have `0.1` of sequencing error and a expected coverage of the read counts is `100x`.
-On purpose, reference allele file was not added, by default the reference allele is the one with the label `1_0_0`.
-Output will be stored in the current working directory. For the generation of sequences with INDELible, its `control.txt` file:
+For the generation of sequences with INDELible, the control file (under `data/indelible/control.1.txt`):
 
 ```
 [TYPE] NUCLEOTIDE 1 // nucleotide simulation using algorithm from method 1
@@ -38,9 +36,8 @@ Output will be stored in the current working directory. For the generation of se
   [statefreq] 0.1 0.2 0.3 0.4 // frequencies for T C A G
 [NGSPHYPARTITION] t1 m1 1000 // t1 with model m1 to generate 1000 bp long sequences
 ```
-**control.1.txt** *INDELible control file example Under data/indelible/control.1.txt*
 
-The tree (`t1.tree` file):
+The tree file (under `data/trees/t1.txt`):
 
 ![t1.tree](img/test1.t1.png)
 ```
@@ -84,7 +81,9 @@ alignments  coverage  individuals  ind_labels  reads  ref_alleles
 |__coverage/
     |__NGSphy.1.coverage.csv # Single file, single gene-tree
 ```
-    - Content
+
+Content of the coverage file:
+
 ```{bash}
 $ cat NGSphy.1.coverage.csv
 indID ,L.1
@@ -106,21 +105,25 @@ indID ,L.1
             |__NGSphy_1_1_ngsphydata_3.fasta # Individual 3
 ```
 
-    - Example of a single individual file:
+Example of a single individual file:
+
 ```{bash}
 $ cat individuals/1/1/NGSphy_1_1_ngsphydata_0.fasta
 
->NGSphy:1:1:ngsphydata:0:_0_0
+>NGSphy:1:1:ngsphydata:0:1_0_0
 GGCCGTGGCCCGGGGTGGGAAACGGCCGACGAAAATGGGGGAATCCAACCAGTGGGTGGAAGGGAGGACAGATAGGCCCCTTGTCGGTGAGAGGGGCCAAAAAACCGTAGTATGATGGCGAGGTGAGGCCGACCAGAGGCAGTGACAGAGATGCGACACCAGTGGCGTCTGCAGAGAACGGGAGAAGAGACCAACACGGGCGCGAACGAAAAGACTGAAGAACGAGCCCAGAAATCAGAAGGATGAGGCGGCGCGGGATGAGGATCGTGGTAAAGGGGGTGGGGGGGAGGGAGGCCCCGTAAAGGGCCGAAAGAGAAGAATGGTGGAACCCAACCACCCGCAAACAGTGGTAAAGGGAAAATGAAGCGGGGAGAGTGAAGACAGCGCGGGAACAAAGAAAAAGGAAGCTTGAGATGCGCAGACGCGGACAGCGAAAGGGAGAACCCGGCCGACCCAGAAGAGATGCGGAGAAAAAGGGCGAGGCAGACGCAGACGGGGATAAGGGGAGAGTGGGCCACTGAACAGGGGGAGAGTGAGAGAACCCGGCGGAGGAAGCGCATGAAAGGCTCCCACGGGTCCAAGCGCCAGTCAGAGAGGGGGGGCGTGCGGGCGATCGTGGCGTAGAGTTCGGAACGGAGAACTGACTCATGAGACGACCAACACGGCACCAGGAGAGAGGGGGGAGAGAGAAGTATTTAAGGGGAGGCCCGAGCAAGAGAGGGAAAAGCAGGAAACCGGACGATGGTAAACCAGGGGGGAAATGAGGCGACTCAGCATGTCTATGAGAGCAGCGTCGGGCCGCGGAGTACACGGGAAAAGGTGGGGGAAATGAGAGGAGACCAGGAATAATGGGAGGGAGACGGACGCGGCGAGGGAGAGAGGGGCCGCGTCAAAAGGAGCGATAGCGAGCGGAAGGTCAGATGGAGCAGAAAGCGGTTAGGGCCCTGGAGTTGTTGAGAGCAGCGGACAAAGGTGGACTAAGGGGAAGAACTCCGCGAT
 ```
 
 
-- **`ind_labels`**: It has as many files as replicates.
+- **`ind_labels`**: it has as many files as replicates, and stores the relation
+sequence-individual.
 
 ```
 |__ind_labels/
     |__NGSphy.1.individuals.csv
 ```
+
+Content of the individuals file:
 
 ```{bash}
 cat ind_labels/NGSphy.1.individuals.csv
@@ -131,13 +134,13 @@ indexREP,indID,speciesID,locusID,geneID
 1,3,4,0,0
 ```
 
-- **`reads`**: stores VCF or FASTQ files according to the NGS mode.
+- **`reads`**: stores VCF with the simulated read counts.
 
 ```
 |__reads/
     |__no_error/ # VCF files without sequencing error
         |__1/ # replicate identifier
-            |__ngsphydata_1_1_NOERROR.vcf #
+            |__ngsphydata_1_1_NOERROR.vcf
     |__with_error/ # VCF files with sequencing error
         |__1/  # replicate identifier
             |__ngsphydata_1_1.vcf
@@ -152,10 +155,143 @@ used for the read counts process.
         |__NGSphy_REF_1_1.fasta # FASTA file with reference allele sequence for replicate 1, locus 1.
 ```
 
+# 2. Illumina reads from a single gene tree, with ancestral sequence
+
+Here, the user will generate Illumina reads from diploid individuals evolving under a single gene tree with a known ancestral sequence.
+
+The Illumina reads will have the following characteristics:
+- Machine: HiSeq2000
+- `100bp` PE reads
+- Fragments will have mean length of `250bp` (standard deviation `50bp`)
+
+Expected coverage of the reads will be `50x` and the output will be stored in the current working directory.
+
+```
+[general]
+path=.
+output_folder_name=NGSphy_output
+ploidy=2
+[data]
+inputmode=2
+gene_tree_file=t2.tree
+ancestral_sequence_file=my_ancestral.fasta
+indelible_control_file=control.2.txt
+[coverage]
+experiment=F:50x
+[ngs-reads-art]
+l=100
+m=250
+p=true
+q=true
+s=50
+ss=HS20
+[execution]
+environment = bash
+run = on
+threads=2
+```
+*This example can be found under the `ngsphy/data/settings/` folder with the name `ngsphy.settings.2.txt`*
+
+INDELible control file (under `data/indelible/control.2.txt`):
+
+```
+[TYPE] NUCLEOTIDE 1
+[SETTINGS]
+  [output] FASTA
+  [ancestralprint] NEW
+[MODEL] m1 // no insertions, no gamma
+  [submodel] HKY 0.5 // HKY with kappa=0.5
+[NGSPHYPARTITION] t2 m1 500
+```
+
+The tree file (under `data/trees/t2.txt`):
+
+![t2.tree](img/test2.t2.png)
+```
+( ((1_0_1:1.0,1_0_0:1.0):1.0, (2_0_1:1.0,2_0_0:1.0):1.0):1.0,((3_0_1:1.0,3_0_0:1.0):1.0, (4_0_1:1.0,4_0_0:1.0):1.0):1.0);
+```
+
+### Execution
+
+To run this example, we use:
+
+```
+ngsphy -s ngsphy.settings.2.txt
+```
+
+## Output
+
+```
+$ ls -l NGSphy_output/
+alignments  coverage    individuals ind_labels  reads   scripts
+```
+
+- **`alignments`**: this contains the data used and generated by INDELible (any version).
+
+```
+|__alignments/
+    |__1/
+        |__ancestral.fasta # sequence file
+        |__control.txt # generated by NGSphy to run INDELible
+        |__LOG.txt # Generated by INDELible
+        |__ngsphydata_1_ANCESTRAL.fasta  # Generated by INDELible (specified with the [ancestralprint] NEW
+        |__ngsphydata_1.fasta  # Generated by INDELible
+        |__ngsphydata_1_TRUE.fasta  # Generated by INDELible
+        |__trees.txt  # Generated by INDELible
+```
+
+- **`coverage`**: we get here the coverage assignation for our dataset. We will have as many files as replicates. Each file is a table with dimensions (number of Individuals, number of Loci).
+```
+|__coverage/
+    |__NGSphy.1.coverage.csv
+```
+
+- **`individuals`**:  we will have the sequence files for the individuals generated. This case, we asked to generate diploid individuals from the 8 gene copies (2 per species), then we will have 4 individuals, and each file contains 2 sequences.
 
 
-## 2. Illumina reads from a single gene tree, with ancestral sequence
+```
+|__individuals/
+    |__1/
+        |__NGSphy_1_1_ngsphydata_0.fasta
+        |__NGSphy_1_1_ngsphydata_1.fasta
+        |__NGSphy_1_1_ngsphydata_2.fasta
+        |__NGSphy_1_1_ngsphydata_3.fasta
+```
 
-## 3. Read counts from a single gene tree, with anchored sequence
+- **`ind_labels`**: it has as many files as replicates, and stores the relation
+sequences-individual.
+```
+|__ind_labels/
+    |__NGSphy.1.individuals.csv
+```
 
-## 4. Illumina reads from gene tree distribution
+- **`reads`**: this folder is to store the FASTQ files from the ART process, but the execution
+has been turned off, hence the empty folder.
+
+```
+|__reads/
+```
+
+- **`scripts`**: here is a file stored that contains all the needed command lines to generate
+the Illumina reads from all the diploid individuals.s
+
+```
+|__scripts/
+    |__ NGSphy.sh
+```
+
+The file looks like this:
+
+```{bash}
+$ cat NGSphy_output/scripts/NGSphy.sh
+art_illumina -amp -l 100 -m 250 -p -q -s 50 -sam -ss HS20 --fcov 50.0 --in /home/user/git/test-ngsphy/test2/NGSphy_output/individuals/1/1/NGSphy_1_1_ngsphydata_0.fasta --out /home/user/git/test-ngsphy/test2/NGSphy_output/reads/1/1/NGSphy_1_1_ngsphydata_0_R
+art_illumina -amp -l 100 -m 250 -p -q -s 50 -sam -ss HS20 --fcov 50.0 --in /home/user/git/test-ngsphy/test2/NGSphy_output/individuals/1/1/NGSphy_1_1_ngsphydata_1.fasta --out /home/user/git/test-ngsphy/test2/NGSphy_output/reads/1/1/NGSphy_1_1_ngsphydata_1_R
+art_illumina -amp -l 100 -m 250 -p -q -s 50 -sam -ss HS20 --fcov 50.0 --in /home/user/git/test-ngsphy/test2/NGSphy_output/individuals/1/1/NGSphy_1_1_ngsphydata_2.fasta --out /home/user/git/test-ngsphy/test2/NGSphy_output/reads/1/1/NGSphy_1_1_ngsphydata_2_R
+art_illumina -amp -l 100 -m 250 -p -q -s 50 -sam -ss HS20 --fcov 50.0 --in /home/user/git/test-ngsphy/test2/NGSphy_output/individuals/1/1/NGSphy_1_1_ngsphydata_3.fasta --out /home/user/git/test-ngsphy/test2/NGSphy_output/reads/1/1/NGSphy_1_1_ngsphydata_3_R
+```
+
+
+
+# 3. Read counts from a single gene tree, with anchored sequence
+
+# 4. Illumina reads from gene tree distribution

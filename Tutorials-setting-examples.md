@@ -1,3 +1,11 @@
+# Available Tutorials
+
+1. [Read counts from a single gene tree](#1-read-counts-from-a-single-gene-tree)
+2. [Illumina reads from a single gene tree, with ancestral sequence counts from a single gene tree](#2-illumina-reads-from-a-single-gene-tree-with-ancestral-sequence)
+3. [Read counts from a single gene tree, with anchored sequence counts from a single gene tree](#3-read-counts-from-a-single-gene-tree-with-anchored-sequence)
+4. [Illumina reads from gene tree distribution counts from a single gene tree](#4-illumina-reads-from-gene-tree-distribution)
+
+
 # 1. Read counts from a single gene tree
 
 Here, the user will generate read counts from a single gene tree.  The read counts
@@ -84,7 +92,7 @@ alignments  coverage  individuals  ind_labels  reads  ref_alleles
 
 Content of the coverage file:
 
-```{bash}
+```bash
 $ cat NGSphy.1.coverage.csv
 indID ,L.1
 0 ,100.0000
@@ -107,7 +115,7 @@ indID ,L.1
 
 Example of a single individual file:
 
-```{bash}
+```bash
 $ cat individuals/1/1/NGSphy_1_1_ngsphydata_0.fasta
 
 >NGSphy:1:1:ngsphydata:0:1_0_0
@@ -125,7 +133,7 @@ sequence-individual.
 
 Content of the individuals file:
 
-```{bash}
+```bash
 cat ind_labels/NGSphy.1.individuals.csv
 indexREP,indID,speciesID,locusID,geneID
 1,0,1,0,0
@@ -154,6 +162,8 @@ used for the read counts process.
     |__1/ # replicate identifier
         |__NGSphy_REF_1_1.fasta # FASTA file with reference allele sequence for replicate 1, locus 1.
 ```
+
+---
 
 # 2. Illumina reads from a single gene tree, with ancestral sequence
 
@@ -222,7 +232,7 @@ ngsphy -s ngsphy.settings.2.txt
 ## Output
 
 ```
-$ ls -l NGSphy_output/
+$ ls  NGSphy_output/
 alignments  coverage    individuals ind_labels  reads   scripts
 ```
 
@@ -282,7 +292,7 @@ the Illumina reads from all the diploid individuals.s
 
 The file looks like this:
 
-```{bash}
+```bash
 $ cat NGSphy_output/scripts/NGSphy.sh
 art_illumina -amp -l 100 -m 250 -p -q -s 50 -sam -ss HS20 --fcov 50.0 --in /home/user/git/test-ngsphy/test2/NGSphy_output/individuals/1/1/NGSphy_1_1_ngsphydata_0.fasta --out /home/user/git/test-ngsphy/test2/NGSphy_output/reads/1/1/NGSphy_1_1_ngsphydata_0_R
 art_illumina -amp -l 100 -m 250 -p -q -s 50 -sam -ss HS20 --fcov 50.0 --in /home/user/git/test-ngsphy/test2/NGSphy_output/individuals/1/1/NGSphy_1_1_ngsphydata_1.fasta --out /home/user/git/test-ngsphy/test2/NGSphy_output/reads/1/1/NGSphy_1_1_ngsphydata_1_R
@@ -290,8 +300,10 @@ art_illumina -amp -l 100 -m 250 -p -q -s 50 -sam -ss HS20 --fcov 50.0 --in /home
 art_illumina -amp -l 100 -m 250 -p -q -s 50 -sam -ss HS20 --fcov 50.0 --in /home/user/git/test-ngsphy/test2/NGSphy_output/individuals/1/1/NGSphy_1_1_ngsphydata_3.fasta --out /home/user/git/test-ngsphy/test2/NGSphy_output/reads/1/1/NGSphy_1_1_ngsphydata_3_R
 ```
 
-
+---
 
 # 3. Read counts from a single gene tree, with anchored sequence
+
+---
 
 # 4. Illumina reads from gene tree distribution

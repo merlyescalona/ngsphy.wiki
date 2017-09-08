@@ -285,15 +285,17 @@ Defines the input data for NGSphy, which consists of 4 different modes:
 
 *FIGURE 1: Input modes: a) a single gene tree; b) single gene tree with a user-defined ancestral sequence; c) a single gene tree with an anchor sequence and d)  gene-tree distributions (SimPhy output [species-tree simulations])*
 
- **Single gene tree**  
+**Single gene tree**  
 ```
+[data]
 inputmode=1           
 gene_tree_file=/home/myuser/my_gene_tree.tree
 indelible_control_file=/home/myuser/my_control_indelible.txt
 ```
 
- **Single gene tree with user-defined ancestral sequence**  
- ```
+**Single gene tree with user-defined ancestral sequence**  
+```
+[data]
 inputmode=2
 gene_tree_file=/home/myuser/my_gene_tree.tree
 ancestral_sequence_file=/home/myuser/my_ancestral.fasta
@@ -302,6 +304,7 @@ indelible_control_file=/home/myuser/my_control_indelible.txt
 
 **Single gene tree with user-defined anchor sequence**  
 ```
+[data]
 inputmode=3
 gene_tree_file=/home/myuser/my_gene_tree.tree
 anchor_sequence_file=/home/myuser/my_anchor.fasta
@@ -309,8 +312,9 @@ anchor_tip_label=1_0_0
 indelible_control_file=/home/myuser/my_control_indelible.txt
 ```
 
- **Gene-tree distribution - SimPhy output (species-tree simulations)**  
- ```
+**Gene-tree distribution - SimPhy output (species-tree simulations)**  
+```
+[data]
 inputmode=4
 simphy_folder_path=testSimphy
 simphy_data_prefix=data
@@ -401,7 +405,6 @@ When the input mode is a single gene tree, it is necessary to have a control fil
 - **`[SETTINGS]`**: 1 block (optional)
 - **`[MODEL]`**: 1 block
 - **`[NGSPHYPARTITION]`**: 1 block
-- **`[NGSPHYEVOLVE]`**: 1 block
 
 > Including a wrong number of blocks or other type of blocks will result in an error message and will terminate NGSPhy execution.
 
@@ -420,14 +423,6 @@ For example, we have a gene tree in the Newick file: `tree1.tree`, where sequenc
 [NGSPHYPARTITION]  tree1 m1 500​
 ```
 
-- **`[NGSPHYEVOLVE]`** block:
-    - the prefix for the output filenames
-
-For example, one sequence alignment for each gene tree, saved in files with `dataset` as common prefix. This will generate the following filenames:  `dataset_1`, `dataset_2`...
-
-```
-[NGSPHYEVOLVE]​ ​ dataset
-```
 
 > **NOTE**: Example of the modified INDELible control files can be found under the  `data/indelible` folder in the NGSphy source.
 
@@ -444,7 +439,7 @@ The gene tree file must be in [Newick format](http://evolution.genetics.washingt
 
 For example, if we  have  3 species and 2 gene copies per species the labels would be:
 
-![Gene tree labeling example](img/ngsphy.gene.tree.labeling.png)
+![FIGURE 2: Gene tree labeling example](img/ngsphy.gene.tree.labeling.png)
 
 *FIGURE 2: Gene tree labeling example.*
 
@@ -492,7 +487,7 @@ F:100
 P:100
 ```
 
-![Poisson distribution, with mean=100](img/ngsphy.sampling.notation.poisson.png)
+![FIGURE 3: Poisson distribution, with mean=100](img/ngsphy.sampling.notation.poisson.png)
 
 *FIGURE 3: Sampling notation example. Poisson distribution.*
 
@@ -502,7 +497,7 @@ P:100
 NB:100,10
 ```
 
-![Negative Binomial, mean=100 and overdispersion=10](img/ngsphy.sampling.notation.nb.png)
+![FIGURE 4: Negative Binomial, mean=100 and overdispersion=10](img/ngsphy.sampling.notation.nb.png)
 
 *FIGURE 4: Sampling notation example. Negative Binomial distribution.*
 
@@ -557,9 +552,9 @@ taxon=speciesID1,coverageProportion1; speciesID2,coverageProportion2 ...
 
 The **experiment-wide** coverage is sampled for each replicate from the specified statistical distribution, and this value becomes the expected coverage for every loci and individual in that replicate. For example, if `experiment=P:100`, we might sample a value of `104` for replicate `1`, so the expected coverage would be `104x` for that particular experiment.
 
-![Experiment-wide example](img/ngsphy.coverage.sampling.experiment.png)
+![FIGURE 5: Experiment-wide example](img/ngsphy.coverage.sampling.experiment.png)
 
-*FIGURE 5: Experimen-wide coverage sampling example.*
+*FIGURE 5: Experiment-wide coverage sampling example.*
 
 An **individual-wide** coverage multiplier is sampled for each individual within a given replicate. The value indicated in the settings file is in fact a hyper-parameter that controls a specific hyper-distribution from which a single value is sampled per replicate. For that replicate, this value will become the shape of a Gamma distribution with `mean = 1`, from which a multiplier is sampled for each individual.
 
@@ -576,7 +571,7 @@ individual: E:1
 
 First, we sample from a Poisson, with `mean=100`, to obtain the expected coverage per experiment (`rep1c`, `rep2c`).
 
-![Experiment-wide coverage sampling](img/ngsphy.coverage.sampling.experiment.2.png)
+![FIGURE 6: Experiment-wide coverage sampling](img/ngsphy.coverage.sampling.experiment.2.png)
 
 *FIGURE 6: Experiment-wide coverage sampling a complex example.*
 
@@ -619,7 +614,7 @@ Coverage variation before locus/individual multipliers:
 
 Afterwards, we sample the **locus-wide** rate multipliers from the hyper-distribution, in this case a Log Normal with `mean = 1.2` and `standard deviation = 1`  (`locrep1 a`,`locrep2 a`). This, give us the shape of the  Gamma distribution with `mean = 1` from which we sample the rate multipliers, as many as loci  (`locAm`, `locBm`).
 
-![Locus-wide example](img/ngsphy.coverage.sampling.experiment.3.png)
+![FIGURE 7: Locus-wide example](img/ngsphy.coverage.sampling.experiment.3.png)
 
 *FIGURE 7: Locus-wide coverage sampling.*
 
@@ -666,7 +661,7 @@ Coverage variation after locus-wide multipliers:
 
 Next, we get  the **individual-wide** rate multipliers, sampling from the hyper-distribution, an Exponential with `rate = 1`  (`indwrep1 a`, `indwrep2 a`). This, give us the shape of the  Gamma distribution with `mean = 1` from which we sample the rate multipliers, as many as individuals  (`indAm`, `indBm`).
 
-![Individual-wide example](img/ngsphy.coverage.sampling.experiment.4.png)
+![FIGURE 8: Individual-wide example](img/ngsphy.coverage.sampling.experiment.4.png)
 
 *FIGURE 8: Individual-wide coverage sampling.*
 
@@ -777,7 +772,7 @@ If we consider the same coverage sampling as before, `P:100`:
 
 Taxon-specific effects allows the user to define of coverage variation for specific taxa. It can be used for example to emulate a decay in coverage, related to the phylogenetic distance of the a species to the reference species used to build the target-loci probes (Bragg et al, 2016) (this is sometimes called phylogenetic decay)  or in a more general context for particular sample conditions (low amount of DNA, museum specimens, etc. ).
 
-![Taxon-specific explanation](img/ngsphy.taxon.specific.png)
+![FIGURE 9: Taxon-specific explanation](img/ngsphy.taxon.specific.png)
 
 *FIGURE 9: Taxon-specific coverage explanation.*
 
@@ -835,7 +830,7 @@ Where:
 
 The simplest case will be when the input is a single tree and all individuals have the same number of loci. So, let’s suppose we want to run NGSphy, with single gene tree inputmode (`inputmode = 1`). The gene tree is the following (as in [Section 6.2.6.](#626-single-gene-tree-file--format-and-labeling)):
 
-![Reference allele file, gene tree example](img/ngsphy.gene.tree.labeling.png)
+![FIGURE 10: Reference allele file, gene tree example](img/ngsphy.gene.tree.labeling.png)
 
 *FIGURE 10: Reference allele file example.*
 
@@ -986,7 +981,7 @@ indexREP,indexLOC,indID,inputFile,cpuTime,seed,outputFilePrefix
 
 The output of NGSphy will depend on the NGS mode selected (`ngs-read-counts` or `ngs-reads-art`). In both cases, the user will get a detailed log file and a folder structure as:
 
-![Folder structure of the NGSphy output](img/ngsphy.output.structure.png)
+![FIGURE 11: Folder structure of the NGSphy output](img/ngsphy.output.structure.png)
 
 *FIGURE 11: Folder structure of the NGSphy output.*
 
@@ -1276,9 +1271,9 @@ Please verify. Exiting.
 ## 8.1. Motivation
 Advances in sequencing technologies have now made very common that datasets for phylogenomic inference consist of large numbers of loci from multiple species and individuals. The use of next-generation sequencing (NGS) for phylogenomics implies a complex computational pipeline where multiple technical and methodological decisions are necessary that might influence the final tree obtained, from coverage to assembly, mapping, variant calling and/or phasing. In order to assess the influence of these variables, here we introduce NGSphy, an open-source tool for the genome-wide simulation of Illumina reads obtained from thousands of gene families evolving under a common species tree, with multiple haploid and/or diploid individuals per species, where sequencing coverage (depth) heterogeneity can be modelized across individuals and loci, including off-target loci and phylogenetic decay. Moreover, parameter values for the different replicates can be sampled from user-defined statistical distributions.
 
-![Possible analysis pipeline](img/ngsphy.motivation.overview.png)
+![FIGURE 12: Possible analysis pipeline](img/ngsphy.motivation.overview.png)
 
-*FIGURE 11: A possible analysis pipeline for multilocus, multispecies datasets with multiple individuals with the final goal of exploring the sensitivity of species tree inferences to NGS parameterization variation.*
+*FIGURE 12: A possible analysis pipeline for multilocus, multispecies datasets with multiple individuals with the final goal of exploring the sensitivity of species tree inferences to NGS parameterization variation.*
 
 ## 8.2. What can be done with NGSphy? The detailed scenarios
 
@@ -1326,9 +1321,9 @@ SimPhy (https://github.com/adamallo/simphy) is a program for the simulation of g
 
 ## 8.4. NGSphy workflow
 
-![NGSphy workflow](img/ngsphy.workflow.png)
+![FIGURE 13: NGSphy workflow](img/ngsphy.workflow.png)
 
-*FIGURE 12: NGSphy workflow*
+*FIGURE 13: NGSphy workflow*
 
 NGSphy, verifies all the content of the project, the settings files involved and/or the existence of the corresponding third-party applications in order to run. If the input data corresponds to the single gene tree an user-defined ancestral sequence, first the tree is rooted to the selected gene-tree tip. The next step (for any single gene tree input mode) is to evolve the tree under the specific evolution mode to obtain the expected genome sequences. Then (any input mode), the generation of individuals, whether haploid or diploid:
 

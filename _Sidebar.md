@@ -36,3 +36,7 @@
 [[Older versions of the manual|Older-versions]]
 
 [[Tutorials|Tutorials-setting-examples]]
+    1. [[Generating read counts from a single gene tree (inputmode=1)|Tutorials-setting-examples#1-generating-read-counts-from-a-single-gene-tree]]
+    2. [[Generating Illumina reads from a single gene tree, using an ancestral sequence (inputmode=2)|Tutorials-setting-examples#2-generating-illumina-reads-from-a-single-gene-tree-using-an-ancestral-sequence]]
+    3. [[Generating read counts from a single gene tree, using an anchor sequence (inputmode=3)|Tutorials-setting-examples#3-generating-read-counts-from-a-single-gene-tree-using-an-anchor-sequence]]
+    4. [[Generating Illumina reads from gene tree distribution (inputmode=4)|Tutorials-setting-examples#4-generating-illumina-reads-from-gene-tree-distribution]]

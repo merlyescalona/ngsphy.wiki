@@ -1,4 +1,4 @@
-[NGSphy](http://github.com/merlyescalona/ngsphy) documentation: v 20170913
+[NGSphy](http://github.com/merlyescalona/ngsphy) documentation: v 20170919
 
 © 2017 Merly Escalona (<merlyescalona@uvigo.es>), Sara Rocha, David Posada
 

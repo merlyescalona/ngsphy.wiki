@@ -2,22 +2,28 @@
 
 Here we find settings files for 4 simple test-case scenarios. They are available
 in `ngsphy/data/settings` (see *Escalona et al. submitted* for further details).
-They correspond to the 4 possible input modes. The trees, sequences and INDELible
+They correspond to the 4 possible input modes. The trees, sequences, reference alleles and INDELible
 control files needed for their execution can be found, respectively, in:
 - `ngsphy/data/trees`
 - `ngsphy/data/sequences/`
+- `ngsphy/data/reference_alleles/`
 - `ngsphy/data/indelible/`
 
 You can use them to check the proper installation of the pipeline and adapt them
-to your particular case.
+to your particular case. In addition, there is a script file for each case scenario in: `ngsphy/test`
 
-
-
-1. [Generating read counts from a single gene tree (inputmode=1)](#1-generating-read-counts-from-a-single-gene-tree)
-2. [Generating Illumina reads from a single gene tree, using an ancestral sequence (inputmode=2)](#2-generating-illumina-reads-from-a-single-gene-tree-using-an-ancestral-sequence)
-3. [Generating read counts from a single gene tree, using an anchor sequence (inputmode=3)](#3-generating-read-counts-from-a-single-gene-tree-using-an-anchor-sequence)
-4. [Generating Illumina reads from gene tree distribution (inputmode=4)](#4-generating-illumina-reads-from-gene-tree-distribution)
-
+1. [Generating read counts from a single gene tree](#1-generating-read-counts-from-a-single-gene-tree)
+    - Corresponds to `inputmode=1`
+    - Script: `ngsphy.test.1.sh`
+2. [Generating Illumina reads from a single gene tree, using an ancestral sequence](#2-generating-illumina-reads-from-a-single-gene-tree-using-an-ancestral-sequence)2.
+    - Corresponds to `inputmode=2`
+    - Script: `ngsphy.test.2.sh`
+3. [Generating read counts from a single gene tree, using an anchor sequence ](#3-generating-read-counts-from-a-single-gene-tree-using-an-anchor-sequence)2. 3.
+    - Corresponds to `inputmode=3`
+    - Script: `ngsphy.test.3.sh`
+4. [Generating Illumina reads from gene tree distribution](#4-generating-illumina-reads-from-gene-tree-distribution)2. 3. 4.
+    - Corresponds to `inputmode=4`
+    - Script: `ngsphy.test.4.sh`
 
 > *NOTE:* All setting files here described assume that:
 > 1. executables are accessible from any folder

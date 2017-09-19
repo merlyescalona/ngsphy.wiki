@@ -15,13 +15,13 @@ to your particular case. In addition, there is a script file for each case scena
 1. [Generating read counts from a single gene tree](#1-generating-read-counts-from-a-single-gene-tree)
     - Corresponds to `inputmode=1`
     - Script: `ngsphy.test.1.sh`
-2. [Generating Illumina reads from a single gene tree, using an ancestral sequence](#2-generating-illumina-reads-from-a-single-gene-tree-using-an-ancestral-sequence)2.
+2. [Generating Illumina reads from a single gene tree, using an ancestral sequence](#2-generating-illumina-reads-from-a-single-gene-tree-using-an-ancestral-sequence)
     - Corresponds to `inputmode=2`
     - Script: `ngsphy.test.2.sh`
-3. [Generating read counts from a single gene tree, using an anchor sequence ](#3-generating-read-counts-from-a-single-gene-tree-using-an-anchor-sequence)2. 3.
+3. [Generating read counts from a single gene tree, using an anchor sequence ](#3-generating-read-counts-from-a-single-gene-tree-using-an-anchor-sequence)
     - Corresponds to `inputmode=3`
     - Script: `ngsphy.test.3.sh`
-4. [Generating Illumina reads from gene tree distribution](#4-generating-illumina-reads-from-gene-tree-distribution)2. 3. 4.
+4. [Generating Illumina reads from gene tree distribution](#4-generating-illumina-reads-from-gene-tree-distribution)
     - Corresponds to `inputmode=4`
     - Script: `ngsphy.test.4.sh`
 

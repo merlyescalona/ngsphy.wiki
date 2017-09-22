@@ -142,32 +142,33 @@ cd /path/to/indelible-download
 # 2. Extract file from the compressed file.
 tar -xvzf INDELibleV1.03.tar.gz
 ```
-    - (a) If you want to compile from source:
-        1. Move to the source folder:
-        ```
-        # 3a. Move to the source folder
-        cd INDELibleV1.03/src/
-        ```
-        2. Include the following line at to the top of MersenneTwister.h file.
-        ```
-        #include <unistd.h>
-        ```
-        3. Compile INDELible using:
-        ```
-        # 4a.Compile
-        g++ -o indelible indelible.cpp -lm
-        ```
-    - (b) If you want to use the binaries directly :
+- (a) If you want to compile from source:
+
+    1. Move to the source folder:
     ```
-    # This is an example for MacOS
-    # 3b. Move to the binaries folder
-    cd INDELibleV1.03/bin/
-    # 4b. Rename the binary (for proper NGSphy execution)
-    mv indelible_1.03_OSX_intel indelible
-    # 5b. Modified execution permissions
-    chmod +x indelible
+    # 3a. Move to the source folder
+    cd INDELibleV1.03/src/
+    ```
+    2. Include the following line at to the top of MersenneTwister.h file.
+    ```
+    #include <unistd.h>
+    ```
+    3. Compile INDELible using:
+    ```
+    # 4a.Compile
+    g++ -o indelible indelible.cpp -lm
     ```
 
+- (b) If you want to use the binaries directly :
+```
+# This is an example for MacOS
+# 3b. Move to the binaries folder
+cd INDELibleV1.03/bin/
+# 4b. Rename the binary (for proper NGSphy execution)
+mv indelible_1.03_OSX_intel indelible
+# 5b. Modified execution permissions
+chmod +x indelible
+```
 
 ### 4.3.3. Modified INDELible (NGSphy version)
 This is version of INDELible we have modified to allow the use a given ancestral sequence at the root. It can be obtained from cloning its repository:
@@ -785,7 +786,7 @@ If we consider the same coverage sampling as before, `P:100`:
   </tr>
 </table>
 
-Taxon-specific effects allows the user to define of coverage variation for specific taxa. It can be used for example to emulate a decay in coverage, related to the phylogenetic distance of the a species to the reference species used to build the target-loci probes (Bragg et al, 2016) (this is sometimes called phylogenetic decay)  or in a more general context for particular sample conditions (low amount of DNA, museum specimens, etc. ).
+**Taxon-specific** effects allows the user to define of coverage variation for specific taxa. It can be used for example to emulate a decay in coverage, related to the phylogenetic distance of the a species to the reference species used to build the target-loci probes (Bragg et al, 2016) (this is sometimes called phylogenetic decay)  or in a more general context for particular sample conditions (low amount of DNA, museum specimens, etc. ).
 
 ![FIGURE 9: Taxon-specific explanation](img/ngsphy.taxon.specific.png)
 
@@ -1163,18 +1164,24 @@ ref_alleles/
 This folder will store all the scripts for ART execution, according to the options in the execution block. If we decide to run NGSphy for any cluster environment, we will have the job script and the seed file. If we choose bash as environment and we do not want to execute the ART commands within NGSphy, we would have a single bash script.
 
 **SGE**
+```
 > reads/
 |__project.sge.sh
 |__project.seedfile.txt
+```
 
 **SLURM**
+```
 > reads/
 |__project.slurm.sh
 |__project.seedfile.txt
+```
 
 **BASH**
+```
 > reads/
 |__project.sh
+```
 
 Where, **project** will be **NGSphy**, if using any of the single gene tree input modes. Whereas, for the gene-tree distribution input mode, it will be the name of the SimPhy output folder.
 

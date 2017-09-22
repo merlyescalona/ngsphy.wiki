@@ -1,4 +1,4 @@
-[NGSphy](http://github.com/merlyescalona/ngsphy) documentation: v 20170919
+[NGSphy](http://github.com/merlyescalona/ngsphy) documentation: v 20170922
 
 © 2017 Merly Escalona (<merlyescalona@uvigo.es>), Sara Rocha, David Posada
 
@@ -75,7 +75,9 @@ git clone https://github.com/merlyescalona/ngsphy.git
 # 2. Move to ngsphy folder
 cd ngsphy
 # 3. Extract files and install
-sudo python setup.py install
+sudo python setup.py install # if user has sudoer permissions
+# python setup.py install --user # if user does not have permissions as sudoer
+
 ```
 
 - or install NGSphy through `pip` and download the required third-party software ([Section 4.3](#43-third-party-software)):
@@ -198,7 +200,7 @@ INDELIBLE="/path/to/indelible/executable"
 INDELIBLENP="/path/to/indelible-ngsphy/executable"
 NGSPHY="/path/to/ngsphy/scripts/"
 SIMPHY="/path/to/simphy/executable"
-export PATH="$ART:$INDELIBLE:$INDELIBLENP:$NGSPHY:$SIMPHY:$PATH"s
+export PATH="$ART:$INDELIBLE:$INDELIBLENP:$NGSPHY:$SIMPHY:$PATH"
 ```
 
 Apply changes:

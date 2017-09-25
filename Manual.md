@@ -89,7 +89,7 @@ sudo pip install ngsphy # if user has sudoer permissions
 # pip install --user ngpshy # if user does not have permissions as sudoer
 ```
 
-This should allow the user to call `ngsphy` executable. In case this does not happen:
+This should allow the user to call `ngsphy` executable (in the scripts folder). In case this does not happen modify the execution permissions:
 
 ```
 # 1. go to the scripts folder

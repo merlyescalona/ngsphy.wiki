@@ -28,6 +28,7 @@ to your particular case. In addition, there is a script file for each case scena
 > *NOTE:* All setting files here described assume that:
 > 1. executables are accessible from any folder, and are properly (re)named
 > 2. all the requested files are in the same directory, otherwise you will have to change the path related options accordingly.
+
 > *MORE NOTES*: Current Linux version reports better logs thatn OSX (debug log option).
 
 # 1. Generating read counts from a single gene tree

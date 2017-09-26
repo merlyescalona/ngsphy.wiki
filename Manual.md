@@ -173,13 +173,25 @@ chmod +x indelible
 ### 4.3.3. Modified INDELible (NGSphy version)
 This is version of INDELible we have modified to allow the use a given ancestral sequence at the root. It can be obtained from cloning its repository:
 
+- (a) If you want to compile it:
 ```
 # 1. Clone the repository
-git clone https://github.com/merlyescalona/indelible.git indelible-ngsphy
+git clone https://github.com/merlyescalona/indelible-ngsphy.git indelible-ngsphy
 # 2. Change directory to indelible-ngsphy source code folder.
 cd indelible-ngsphy/
 # 3. Compile
 make
+```
+
+- (b) If you want to use the binaries directly :
+```
+# This is an example for MacOS
+# 3b. Move to the binaries folder
+cd INDELibleV1.03/bin/
+# 4b. Rename the binary (for proper NGSphy execution)
+mv indelible-ngsphy_OSX_intel_i386 indelible-ngsphy
+# 5b. Modified execution permissions
+chmod +x indelible-ngsphy
 ```
 
 ### 4.3.4. SimPhy (multiple gene trees evolved under a species tree)
@@ -1285,7 +1297,7 @@ This file stores information of the program execution, at a very detailed level.
 13/08/2017 11:21:19 AM - ERROR (__main__|handlingCmdArguments:82):	Something happened while parsing the arguments.
 Please verify. Exiting.
 ```
-
+> Currently, the Linux version generated more complete logs. 
 
 # 8. Additional information
 

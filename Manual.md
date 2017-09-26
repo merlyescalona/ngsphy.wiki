@@ -1297,7 +1297,7 @@ This file stores information of the program execution, at a very detailed level.
 13/08/2017 11:21:19 AM - ERROR (__main__|handlingCmdArguments:82):	Something happened while parsing the arguments.
 Please verify. Exiting.
 ```
-> Currently, the Linux version generated more complete logs. 
+> Currently, the Linux version generates more complete logs. 
 
 # 8. Additional information
 

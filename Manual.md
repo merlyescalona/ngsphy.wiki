@@ -1023,7 +1023,7 @@ Folder structure include:
 
 ## 7.1. Alignments
 
-Stores the simulated alignments in FASTA format  (if indels are simulated, there will be a TRUE file with the true alignment), together with  INDELible/ INDELible-ngsphy control file, ancestral sequence, and gene trees.
+Stores the simulated alignments in FASTA format  (if indels are simulated, there will be a TRUE file with the alignments), together with  INDELible/ INDELible-ngsphy control file, ancestral sequence, and gene trees.
 
 ```
 alignments/
@@ -1297,7 +1297,7 @@ This file stores information of the program execution, at a very detailed level.
 13/08/2017 11:21:19 AM - ERROR (__main__|handlingCmdArguments:82):	Something happened while parsing the arguments.
 Please verify. Exiting.
 ```
-> Currently, the Linux version generates more complete logs. 
+> Currently, the Linux version generates more complete logs.
 
 # 8. Additional information
 

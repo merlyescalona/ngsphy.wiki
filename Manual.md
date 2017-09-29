@@ -34,8 +34,8 @@ If using single gene tree inputs, cite also:
 [Single gene-tree scenario]
 - NGSPhy settings file
 - INDELible control file
-- Newick file with single gene tree
-- ancestral sequence file (optional)
+- [Newick file]() with single gene tree
+- ancestral sequence file ([FASTA](https://en.wikipedia.org/wiki/FASTA_format)) (optional)
 - reference allele file (optional)
 
 [Species-tree scenario]
@@ -45,15 +45,15 @@ If using single gene tree inputs, cite also:
 
 ## 3.2. Output files
 - NGS reads:
-    - FASTQ
-    - ALN
-    - BAM
+    - [FASTQ](https://en.wikipedia.org/wiki/FASTQ_format)
+    - [ALN](http://meme-suite.org/doc/clustalw-format.html)
+    - [BAM](https://samtools.github.io/hts-specs/)
 - read counts:
-    - VCF
+    - [VCF](https://samtools.github.io/hts-specs/)
 - sequence alignments:
-    - FASTA
+    - [FASTA](https://en.wikipedia.org/wiki/FASTA_format)
 - coverage variation
-    - CSV
+    - [CSV](https://en.wikipedia.org/wiki/Comma-separated_values)
 - log files
 - bash scripts
 

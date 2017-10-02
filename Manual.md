@@ -541,7 +541,7 @@ NB:100,10
 | Negative Binomial         | `nb/NB` |   `2`   |   mu,r    |    mean of the underlying Poisson distribution, overdispersion                   |
 | Normal                    | `n/N`   |   `2`   | mu,var    |     mean, variance         |
 | Poisson                   | `p/P`   |   `1`   |   mu      |   mean                     |
-| Uniform                   | `u/U`   |   `1`   |   mu      |    mean                    |
+| Uniform                   | `u/U`   |   `2`   |   min,max      |    minimum (included), maximum (excluded)   |
 
 
 ### 6.3.3. Coverage options

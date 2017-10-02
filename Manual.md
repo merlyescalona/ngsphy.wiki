@@ -187,7 +187,7 @@ make
 ```
 # This is an example for MacOS
 # 3b. Move to the binaries folder
-cd INDELibleV1.03/bin/
+cd indelible-ngsphy/bin/
 # 4b. Rename the binary (for proper NGSphy execution)
 mv indelible-ngsphy_OSX_intel_i386 indelible-ngsphy
 # 5b. Modified execution permissions
@@ -541,7 +541,7 @@ NB:100,10
 | Negative Binomial         | `nb/NB` |   `2`   |   mu,r    |    mean of the underlying Poisson distribution, overdispersion                   |
 | Normal                    | `n/N`   |   `2`   | mu,var    |     mean, variance         |
 | Poisson                   | `p/P`   |   `1`   |   mu      |   mean                     |
-| Uniform                   | `u/U`   |   `1`   |   mu      |    mean                    |
+| Uniform                   | `u/U`   |   `2`   |   min,max      |    minimum (included), maximum (excluded)   |
 
 
 ### 6.3.3. Coverage options

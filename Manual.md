@@ -12,7 +12,7 @@ NGSphy is a Python open-source tool for the genome-wide simulation of NGS data (
 
 If you use NGSphy, please cite:
 
-- Escalona, M, Rocha S and Posada D.  NGSphy:  phylogenomic simulation of next-generation sequencing  data . *Submitted*.
+- Escalona, M, Rocha S and Posada D. *NGSphy: phylogenomic simulation of NGS data*. bioRxiv 197715; doi: https://doi.org/10.1101/197715
 
 if running ART cite also:
 

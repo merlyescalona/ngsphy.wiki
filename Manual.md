@@ -255,7 +255,7 @@ ngsphy
 ngsphy -s my_settings.txt
 ```
 
-> **NOTE**: Example of the settings file can be found under the  `data/settings` folder in the NGSphy source.
+> **NOTE**: Examples of the settings file can be found under the  `data/settings` folder in the NGSphy source.
 
 # 6. The settings file
 
@@ -421,7 +421,7 @@ When the input mode is a single gene tree, it is necessary to have a control fil
 - **`[MODEL]`**: 1 block
 - **`[NGSPHYPARTITION]`**: 1 block
 
-> Including a wrong number of blocks or other type of blocks will result in an error message and will terminate NGSPhy execution.
+> **NOTE**: Including a wrong number of blocks or other type of blocks will result in an error message and will terminate NGSPhy execution.
 
 #### 6.2.5.1. Block definitions
 - **`[TYPE]`** standard INDELible specification.
@@ -439,7 +439,7 @@ For example, we have a gene tree in the Newick file: `tree1.tree`, where sequenc
 ```
 
 
-> **NOTE**: Example of the modified INDELible control files can be found under the  `data/indelible` folder in the NGSphy source.
+> **NOTE**: Examples of the modified INDELible control files can be found under the  `data/indelible` folder in the NGSphy source.
 
 ### 6.2.6. Single gene-tree file  format and labeling
 
@@ -1297,7 +1297,6 @@ This file stores information of the program execution, at a very detailed level.
 13/08/2017 11:21:19 AM - ERROR (__main__|handlingCmdArguments:82):	Something happened while parsing the arguments.
 Please verify. Exiting.
 ```
-> Currently, the Linux version generates more complete logs.
 
 # 8. Additional information
 
@@ -1390,7 +1389,6 @@ This software has been developed for Linux/Mac environments and specifically tes
 ```
 Ubuntu 16.04.2 LTS
 ```
-
 
 **Hardware:**
 

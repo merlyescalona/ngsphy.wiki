@@ -1,4 +1,4 @@
-[NGSphy](http://github.com/merlyescalona/ngsphy) documentation: v 20171002
+[NGSphy](http://github.com/merlyescalona/ngsphy) documentation: v 20171205
 
 © 2017 Merly Escalona (<merlyescalona@uvigo.es>), Sara Rocha, David Posada
 
@@ -35,7 +35,7 @@ If using single gene tree inputs, cite also:
 [Single gene-tree scenario]
 - NGSPhy settings file
 - INDELible control file
-- [Newick file]() with single gene tree
+- [Newick file](http://evolution.genetics.washington.edu/phylip/newicktree.html) with single gene tree
 - ancestral sequence file ([FASTA](https://en.wikipedia.org/wiki/FASTA_format)) (optional)
 - reference allele file (optional)
 

@@ -5,7 +5,7 @@ NGSphy is a Python open-source tool for the genome-wide simulation of NGS data (
 # Related resources:
 - Manual
     - [Wiki](Manual)
-    - [PDF](doc/ngsphy.manual.20171011.zip) (Up-to-date)
+    - [PDF](doc/ngsphy.manual.20171011.zip) (Last version 20171011)
     - [Older versions of the manual](Older-versions)
 
 - Tutorials (Settings examples)

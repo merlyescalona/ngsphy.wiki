@@ -14,11 +14,11 @@
     3. [[coverage block|Manual#63-coverage-block]]
     4. [[ngs reads art block|Manual#64-ngs-reads-art-block]]
     5. [[ngs read counts block|Manual#65-ngs-read-counts-block]]
-    6. [[ngs read counts block|Manual#66-execution-block]]
+    6. [[execution block|Manual#66-execution-block]]
 7. [[Output|Manual#7-output]]
     1. [[Alignments|Manual#71-alignments]]
     2. [[Coverage|Manual#72-coverage]]
-    3. [[ind_labels|Manual#73-ind_labels]]
+    3. [[Ind_labels|Manual#73-ind_labels]]
     4. [[Individuals|Manual#74-individuals]]
     5. [[Ref_alleles|Manual#75-ref_alleles]]
     6. [[Scripts|Manual#76-scripts]]
@@ -34,7 +34,6 @@
 10. [[References|Manual#8-references]]
 
 [[Older versions of the manual|Older-versions]]
-
 [[Tutorials|Tutorials-setting-examples]]
 * [[Generating read counts from a single gene tree (inputmode=1)|Tutorials-setting-examples#1-generating-read-counts-from-a-single-gene-tree]]
 * [[Generating Illumina reads from a single gene tree, using an ancestral sequence (inputmode=2)|Tutorials-setting-examples#2-generating-illumina-reads-from-a-single-gene-tree-using-an-ancestral-sequence]]

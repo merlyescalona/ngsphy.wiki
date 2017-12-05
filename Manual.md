@@ -13,6 +13,7 @@ NGSphy is a Python open-source tool for the genome-wide simulation of NGS data (
 If you use NGSphy, please cite:
 
 - Escalona, M, Rocha S and Posada D. *NGSphy: phylogenomic simulation of NGS data*. bioRxiv 197715; doi: https://doi.org/10.1101/197715
+- Sukumaran, J and Holder MT. (2010). DendroPy: A Python library for phylogenetic computing. *Bioinformatics* 26: 1569-1571.
 
 if running ART cite also:
 
@@ -25,7 +26,7 @@ if using SimPhy cite also:
 If using single gene tree inputs, cite also:
 
 - Fletcher, W and Yang Z. (2009) INDELible: A flexible simulator of biological sequence evolution. *Molecular Biology and Evolution* 26 (8): 1879–88.
-- Sukumaran, J and Holder MT. (2010). DendroPy: A Python library for phylogenetic computing. *Bioinformatics* 26: 1569-1571.
+
 
 # 3. Input/output files
 
@@ -170,8 +171,10 @@ mv indelible_1.03_OSX_intel indelible
 chmod +x indelible
 ```
 
-### 4.3.3. Modified INDELible (NGSphy version)
-This is version of INDELible we have modified to allow the use a given ancestral sequence at the root. It can be obtained from cloning its repository:
+### 4.3.3. Modified INDELible -NGSphy version (for sequence generation with known ancestral sequence)
+
+This is version of INDELible we have modified to allow the **use of a given ancestral sequence as root**.
+It can be obtained from cloning its repository:
 
 - (a) If you want to compile it:
 ```
@@ -290,6 +293,10 @@ ploidy=1
     - purpose: refers to the ploidy that the resulting individuals will have. So far it is only possible to generate haploid and diploid individuals.
     - type: number (integer).
     - values: value in the closed-interval `[1,2]`  (default `1`).
+- **`seed`**:
+    - purpose: random number generator seed.
+    - type: number (integer).
+    - values: value in the closed-interval [0, 2^32 - 1]
 
 
 ## 6.2. [data] block
@@ -388,6 +395,22 @@ These options are related to the INDELible run with a user-defined ancestral seq
     - purpose: Same as [Section 6.2.1. (Single gene tree)](#621-single-gene-tree).
     - type: string (path).
 
+#### 6.2.3.1 Re-rooting process
+
+
+The re-rooting process consist on taking the defined tip and use it as an outgroup,
+modifying its branch length to 0. This process will transform the tree like the one
+in Figure 2 (left), where we have a tree with 5 tips, with an anchor tip (label 2_0_0 )
+and turn it into Figure 2 (right). Then, the re-rooted tree plus the anchor (known)
+sequence are given to [`indelible-ngsphy`](https://github.com/merlyescalona/indelible-ngsphy),
+with the INDELible control file (format in [Section 6.2.5. (INDELible control file)](#625-indelible-control-file---ngsphy-version))) and it will, with the evolutionary models
+from the control file, simulate the corresponding sequence alignments. The re-rooting
+process consist on taking the defined tip and use it as an outgroup, with branch length 0.
+This process will turn a tree like the following:
+
+![Re-rooting process](img/rerooting.process.png)
+
+
 ### 6.2.4. Gene-tree distribution (SimPhy output [species-tree simulations])
 
 - **`simphy_folder_path`**
@@ -438,7 +461,6 @@ For example, we have a gene tree in the Newick file: `tree1.tree`, where sequenc
 [NGSPHYPARTITION]  tree1 m1 500​
 ```
 
-
 > **NOTE**: Examples of the modified INDELible control files can be found under the  `data/indelible` folder in the NGSphy source.
 
 ### 6.2.6. Single gene-tree file  format and labeling
@@ -448,7 +470,6 @@ Single gene trees in Newick format should have specific tip labels. Tips must fo
 - **X** stands for the the species identifier, where `X > 1`
 - **Y** for the locus identifier, where `Y > 0`
 - **Z** for the individual identifier, where `Z > 0`
-
 
 The gene tree file must be in [Newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html), rooted and with branch lengths. If the gene tree is not rooted, it will be forced following [Dendropy specifications](https://pythonhosted.org/DendroPy/primer/treemanips.html#rooting-derooting-and-rerooting).
 
@@ -816,7 +837,21 @@ Meaning that, if the expected coverage for the experiment is `60x`, individuals 
 
 ## 6.4. [ngs-reads-art] block
 
-Defines the options for [ART](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/). If the user specifies here any input (`in`,`i`), output (`out`,`o`) or coverage related options ( `fcov`, `f`, `rcount`, `c` ), these will be ignored.
+Defines the options for [ART](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/). If the user specifies here any input (`in`,`i`) or output (`out`,`o`) arguments, these will be ignored since these values will be auto-generated.
+
+For coverage related options, keep in mind that there are 2 different situations:
+
+- `-c`, `--rcount`: number of reads/read pairs to be generated per sequence/amplicon (not be used together with -f/--fcov)
+- `-f`, `--fcov`: the fold of read coverage to be simulated or number of reads/read pairs generated for each amplicon.
+
+Here, these parameters will be treated as boolean (true,false) while its expected value
+will be set with the distributions given in the [`[coverage]` block]().  Units will be
+reads or depth of coverage according to the ART option selected.
+
+| Parameter     | Value         | Units     |
+|---------------|---------------|-----------|
+| -c, --rcount  | True/on/1     | reads     |
+| -f, --fcov    | False/off/0   | depth (x) |
 
 ## 6.5. [ngs-read-counts] block
 
@@ -824,8 +859,8 @@ Generates a VCF file per locus per replicate, that contains the variable positio
 
 ```
 [ngs-read-counts]
-read_counts_error
-reference_sequences_file
+read_counts_error=0.1
+reference_alleles_file=/home/myuser/my_reference_alleles.txt
 ```
 
 - **`read_counts_error`**
@@ -1273,7 +1308,54 @@ reads
 
 ## 7.8. Other files
 
-### 7.8.1. Running times file
+### 7.8.1. Summary log file
+
+In the output folder there will be a file which contains a summary of the parameters used for the simulation.
+The name of the file will have the format:
+
+```
+NGSPHY.YYYYMMDD-HH:mm:SS.summary.log
+```
+
+- `YYYY`: year
+- `MM`: month
+- `DD`: day
+- `HH`: hours
+- `mm`: minutes
+- `ss`: seconds
+
+Here, an example of the output:
+
+```
+Settings:
+	[GENERAL]
+		path                           :	./
+		output_folder_name             :	NGSphy_case1_100x_RC
+		ploidy                         :	2 (Diploid individuals)
+		seed                           :	50426717
+		numreplicates                  :	1
+		numlociperreplicate            :	1
+		filtered_replicates            :	1
+		numindividualsperreplicate     :	8
+	[DATA]
+		inputmode                      :	4 (Gene-tree distribution - SimPhy output)
+		simphy_folder_path             :	SimPhy_usecase
+		simphy_data_prefix             :	data
+	[COVERAGE]
+		experiment                     :	f:100
+	[NGS-READ-COUNTS]
+		read_counts_error              :	0
+		reference_alleles_file         :	files/my_reference_allele_file.case1.txt
+	[EXECUTION]
+		environment                    :	bash
+		threads                        :	2
+		runart                         :	off
+		running_times                  :	0
+```
+
+
+
+### 7.8.2. Running times file
 
 Stores information related to the time used in each ART run or read-count thread per locus. This file will contain input/output files for each process and its corresponding individual, locus (gene-tree) and replicate (REPID). See more on [Section 6.6.3](#663-running-times-file).
 
@@ -1286,7 +1368,7 @@ Example of the file:
 1,1,4,output/individuals/1/01/test_wrapper_1_01_data_4.fasta, 0.013775, 1479977980,output/reads/1/01/test_wrapper_1_01_data_4_R
 ```
 
-### 7.8.2. Debug file
+### 7.8.3. Debug file
 
 For each NGSphy run is optional to get a debug log file. If the `-l/--log` option in the command line is set to `DEBUG`, the file will be generated in the current working directory and under the name:
 

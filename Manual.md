@@ -41,7 +41,7 @@ If using single gene tree inputs, cite also:
 
 [Species-tree scenario]
 - NGSPhy settings file
-- SimPhy output
+- [SimPhy](https://github.com/adamallo/SimPhy) output
 - reference allele file (optional)
 
 ## 3.2. Output files

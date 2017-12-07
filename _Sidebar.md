@@ -1,4 +1,5 @@
-[[Manual|Manual]]
+[[Wiki|Home]]
+[[Full Manual|Manual]]
 1. [[About NGSphy|Manual#1-about-simphy]]
 2. [[Citation|Manual#2-citation]]
 3. [[Input/output files|Manual#3-inputoutput-files]]

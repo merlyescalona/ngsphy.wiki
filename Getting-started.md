@@ -1,5 +1,3 @@
-# Getting started
-
 NGSphy is build to simulate reads (or read counts) from alignments originated from single-gene trees or gene-tree distributions (in its turn originated from species-tree distributions). It is designed to read directly from [SimPhy](http://github.com/adamallo/SimPhy) (a simulator of gene family evolution) in the case of gene-tree distributions, but it can also be fed with gene-trees directly. Alignments are simulated using [INDELible](http://abacus.gene.ucl.ac.uk/software/indelible/)  and can represent multiple
 haploid and/or diploid individuals per species. Then reads (using [ART](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/index.cfm)) or read counts are simulated for each individual, with depth of coverage allowed to vary between species, individuals and loci. This flexibility allows for the simulation of both off-target (captured but not targeted) and non-captured (targeted but not captured) loci.
 

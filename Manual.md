@@ -8,13 +8,25 @@ University of Vigo, Spain, http://darwin.uvigo.es
 
 NGSphy is a Python open-source tool for the genome-wide simulation of NGS data (read counts or Illumina reads) obtained from thousands of gene families evolving under a common species tree, with multiple haploid and/or diploid individuals per species, where sequencing coverage (depth) heterogeneity can vary among species, individuals and loci, including off-target or uncaptured loci.
 
-# 2. Getting started
+# 2. Citation
 
-NGSphy is build to simulate reads (or read counts) from alignments originated from single-gene trees or gene-tree distributions (in its turn originated from species-tree distributions). It is designed to read directly from [SimPhy]() (a simulator of gene family evolution) in the case of gene-tree distributions, but it can also be fed with gene-trees directly. Alignments are simulated using INDELIBLE [link?] and can represent multiple
-haploid and/or diploid individuals per species. Then reads (using ART [link?]) or read counts are simulated for each individual, with depth of coverage allowed to vary between species, individuals and loci. This flexibility allows for the simulation of both off-target (captured but not targeted) and non-captured (targeted but not captured) loci.
+If you use NGSphy, please cite:
 
-You will need a NGSphy settings file and the required files according to the input mode selected (see bellow).  Examples of setting files can be found  [here](https://github.com/merlyescalona/ngsphy/tree/master/data/settings).
-For installation please go [here](Manual#4-installation) and for detailed explanations please search in the full manual (https://github.com/merlyescalona/ngsphy/wiki/Manual). In the [Wiki](https://github.com/merlyescalona/ngsphy/wiki/) you can also find tutorials for a couple different situations.
+- Escalona, M, Rocha S and Posada D. *NGSphy: phylogenomic simulation of NGS data*. bioRxiv 197715; doi: https://doi.org/10.1101/197715
+- Sukumaran, J and Holder MT. (2010). DendroPy: A Python library for phylogenetic computing. *Bioinformatics* 26: 1569-1571.
+
+if running ART cite also:
+
+- Huang W, Li L, Myers JR and Marth, GT. (2012) ART: a next-generation sequencing read simulator. *Bioinformatics*  28 (4): 593-594
+
+if using SimPhy cite also:
+
+- Mallo D, De Oliveira Martins L and Posada D. (2016). SimPhy : Phylogenomic Simulation of Gene, Locus, and Species Trees. *Systematic Biology* 65(2): 334-344.
+
+If using single gene tree inputs, cite also:
+
+- Fletcher, W and Yang Z. (2009) INDELible: A flexible simulator of biological sequence evolution. *Molecular Biology and Evolution* 26 (8): 1879–88.
+
 
 # 3. Input/output files
 
@@ -45,27 +57,6 @@ For installation please go [here](Manual#4-installation) and for detailed explan
     - [CSV](https://en.wikipedia.org/wiki/Comma-separated_values)
 - log files
 - bash scripts
-
-
-
-# 3. Citation
-
-If you use NGSphy, please cite:
-
-- Escalona, M, Rocha S and Posada D. *NGSphy: phylogenomic simulation of NGS data*. bioRxiv 197715; doi: https://doi.org/10.1101/197715
-- Sukumaran, J and Holder MT. (2010). DendroPy: A Python library for phylogenetic computing. *Bioinformatics* 26: 1569-1571.
-
-if running ART cite also:
-
-- Huang W, Li L, Myers JR and Marth, GT. (2012) ART: a next-generation sequencing read simulator. *Bioinformatics*  28 (4): 593-594
-
-if using SimPhy cite also:
-
-- Mallo D, De Oliveira Martins L and Posada D. (2016). SimPhy : Phylogenomic Simulation of Gene, Locus, and Species Trees. *Systematic Biology* 65(2): 334-344.
-
-If using single gene tree inputs, cite also:
-
-- Fletcher, W and Yang Z. (2009) INDELible: A flexible simulator of biological sequence evolution. *Molecular Biology and Evolution* 26 (8): 1879–88.
 
 
 # 4. Installation

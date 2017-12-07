@@ -1,4 +1,7 @@
 [[Wiki|Home]]
+
+[[Getting started |Getting-started]]
+
 [[Full Manual|Manual]]
 1. [[About NGSphy|Manual#1-about-simphy]]
 2. [[Citation|Manual#2-citation]]

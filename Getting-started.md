@@ -1,26 +1,29 @@
 NGSphy is build to simulate reads (or read counts) from alignments originated from single-gene trees or gene-tree distributions (in its turn originated from species-tree distributions). It is designed to read directly from [SimPhy](http://github.com/adamallo/SimPhy) (a simulator of gene family evolution) in the case of gene-tree distributions, but it can also be fed with gene-trees directly. Alignments are simulated using [INDELible](http://abacus.gene.ucl.ac.uk/software/indelible/)  and can represent multiple
-haploid and/or diploid individuals per species. Then reads (using [ART](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/index.cfm)) or read counts are simulated for each individual, with depth of coverage allowed to vary between species, individuals and loci. This flexibility allows for the simulation of both off-target (captured but not targeted) and non-captured (targeted but not captured) loci.
+haploid and/or diploid individuals per species. Then reads (using [ART](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/index.cfm)) or read counts are simulated for each individual, with depth of coverage allowed to vary between species, individuals and loci. This flexibility allows for the simulation of both off-target (captured but not targeted) and uncaptured (targeted but not captured) loci.
 
-You will need a NGSphy settings file and the required files according to the input mode selected (see bellow).  Examples of setting files can be found  [here](https://github.com/merlyescalona/ngsphy/tree/master/data/settings).
-For installation please go [here](https://github.com/merlyescalona/ngsphy/wiki/Manual#4-installation) and for detailed explanations please search in the [full manual](https://github.com/merlyescalona/ngsphy/wiki/Manual). In the [Wiki](https://github.com/merlyescalona/ngsphy/wiki/) you can also find tutorials for a couple different situations.
+You will need a NGSphy settings file and the required files according to the input mode selected (see bellow).
+- Examples of setting files can be found  [here](https://github.com/merlyescalona/ngsphy/tree/master/data/settings).
+- For installation please go [here](https://github.com/merlyescalona/ngsphy/wiki/Manual#4-installation)
+- For a detailed explanations please search in the [full manual](https://github.com/merlyescalona/ngsphy/wiki/Manual).
+- In the [Wiki](https://github.com/merlyescalona/ngsphy/wiki/) you can you can find tutorials for each of the possible input modes.
 
 # Input/output files
 
 ## Input
 
 [Single gene-tree scenario]
-- [NGSPhy settings file](https://github.com/merlyescalona/ngsphy/wiki/Manual#6-the-settings-file)
-- [INDELible control file](https://github.com/merlyescalona/ngsphy/wiki/Manual#625-indelible-control-file---ngsphy-version)
+- [NGSPhy settings file](Manual#6-the-settings-file)
+- [INDELible control file](Manual#625-indelible-control-file---ngsphy-version)
 - [Newick file](http://evolution.genetics.washington.edu/phylip/newicktree.html) with single gene tree
 - ancestral sequence file ([FASTA](https://en.wikipedia.org/wiki/FASTA_format)) (optional)
-- [reference allele file](https://github.com/merlyescalona/ngsphy/wiki/Manual#651-reference-allele-file-optional) (optional)
+- [reference allele file](Manual#651-reference-allele-file-optional) (optional)
 
 [Species-tree scenario]
-- NGSPhy settings file
+- [NGSPhy settings file](Manual#6-the-settings-file)
 - [SimPhy](http://github.com/adamallo/SimPhy) output
-- reference allele file (optional)
+- [reference allele file](Manual#651-reference-allele-file-optional) (optional)
 
-## Output files
+## Output
 - NGS reads:
     - [FASTQ](https://en.wikipedia.org/wiki/FASTQ_format)
     - [ALN](http://meme-suite.org/doc/clustalw-format.html)
@@ -58,7 +61,7 @@ For installation please go [here](https://github.com/merlyescalona/ngsphy/wiki/M
 
 ## Gene-tree/Species-tree distributions
 
-- **inputmode 4**: this mode uses the output from [SimPhy](http://github.com/adamallo/SimPhy)   to generate reads or reads counts. SimPhy generates distributions of gene trees and species trees under some desired conditions. Each species tree is here considered a replicate and within NGSphy you can then filter the species tree replicates if the contained gene trees do not match your requirements for downstream analyses (eg. number of gene-tree tips per species and your (even) requirement if you want to simulate diploids) [[Tutorial 4](https://github.com/merlyescalona/ngsphy/wiki/Tutorials-setting-examples#4-generating-illumina-reads-from-gene-tree-distribution)].
+- **inputmode 4**: this mode uses the output from [SimPhy](http://github.com/adamallo/SimPhy) to generate reads or reads counts. SimPhy generates distributions of gene trees and species trees under some desired conditions. Each species tree is here considered a replicate. Given replicates with the same number of tips for all the gene trees, within NGSphy you can then filter the species tree replicates if the contained gene trees do not match your requirements for downstream analyses (eg. number of gene-tree tips per species and your (even) requirement if you want to simulate diploids) [[Tutorial 4](https://github.com/merlyescalona/ngsphy/wiki/Tutorials-setting-examples#4-generating-illumina-reads-from-gene-tree-distribution)].
 
 ![inputmode 4](https://github.com/merlyescalona/ngsphy/wiki/img/ngsphy.inputmode4.png)
 
@@ -74,9 +77,9 @@ usage: ngsphy  [-s <settings_file_path>]
 
 - Optional arguments:
     - `-s <settings_file_path>, --settings <settings_file_path>`:
-        - Path to the settings file. This is optional, by default NGSphy loos for a `settings.txt` file in the current working directory. You can also specify a particular settings file with:
+        - Path to the settings file. This is optional, by default NGSphy looks for a `settings.txt` file in the current working directory. You can also specify a particular settings file with:
         ```
-        ngsphy -s settings.txt
+        ngsphy -s my_settings.txt
         ```
     - `-l <log_level>, --log <log_level>`: Specified hierarchical log levels that will be shown through the standard output. A detailed log will be stored in a separate file. Possible values:
         - `DEBUG`: shows very detailed information of the program's process.

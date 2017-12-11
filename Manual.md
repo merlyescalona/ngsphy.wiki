@@ -33,18 +33,18 @@ If using single gene tree inputs, cite also:
 ## 3.1. Input
 
 [Single gene-tree scenario]
-- NGSPhy settings file
-- INDELible control file
+- [NGSPhy settings file](#6-the-settings-file)
+- [INDELible control file](#625-indelible-control-file--ngsphy-version)
 - [Newick file](http://evolution.genetics.washington.edu/phylip/newicktree.html) with single gene tree
 - ancestral sequence file ([FASTA](https://en.wikipedia.org/wiki/FASTA_format)) (optional)
-- reference allele file (optional)
+- [reference allele file](#651-reference-allele-file) (optional)
 
 [Species-tree scenario]
-- NGSPhy settings file
+- [NGSPhy settings file](#6-the-settings-file)
 - [SimPhy](https://github.com/adamallo/SimPhy) output
-- reference allele file (optional)
+- [reference allele file](#651-reference-allele-file) (optional)
 
-## 3.2. Output files
+## 3.2. Output
 - NGS reads:
     - [FASTQ](https://en.wikipedia.org/wiki/FASTQ_format)
     - [ALN](http://meme-suite.org/doc/clustalw-format.html)
@@ -236,7 +236,11 @@ usage: ngsphy  [-s <settings_file_path>]
 ```
 
 - Optional arguments:
-    - `-s <settings_file_path>, --settings <settings_file_path>`: Path to the settings file
+    - `-s <settings_file_path>, --settings <settings_file_path>`:
+        - Path to the settings file. This is optional, by default NGSphy loos for a `settings.txt` file in the current working directory. You can also specify a particular settings file with:
+        ```
+        ngsphy -s my_settings.txt
+        ```
     - `-l <log_level>, --log <log_level>`: Specified hierarchical log levels that will be shown through the standard output. A detailed log will be stored in a separate file. Possible values:
         - `DEBUG`: shows very detailed information of the program's process.
         - `INFO` (default): shows only information about the state of the program.
@@ -247,22 +251,11 @@ usage: ngsphy  [-s <settings_file_path>]
     - `-v, --version`: Show program's version number and exit.
     - `-h, --help`: Show help message and exit.
 
-Some simple examples:
-
-1. When there is `settings.txt` file in the current working directory.
-```
-ngsphy
-```
-2. Run with an specific settings file `my_settings.txt`
-```
-ngsphy -s my_settings.txt
-```
-
 > **NOTE**: Examples of the settings file can be found under the  `data/settings` folder in the NGSphy source.
 
 # 6. The settings file
 
-NGSphy requires a settings file “settings.txt”  that specifies the different options and parameter values for the simulations. A settings file with a different name can be specified with the -s/--settings option. The information in the settings file is organized in 6 optional/required blocks:
+NGSphy requires a settings file “settings.txt”  that specifies the different options and parameter values for the simulations. A settings file with a different name can be specified with the `-s/--settings` option. The information in the settings file is organized in 6 optional/required blocks:
 
 1. **`[general]`**: general parameters.
 2. **`[data]`**: specifies the type of input data as well as input parameters and files.
@@ -288,7 +281,7 @@ ploidy=1
 - **`output_folder_name`**:
     - purpose: name of the output folder where NGSphy results will be stored. If the output folder already exists, the new output folder will get the same base name with a numerical suffix (`outputFolder_n`), representing the nth time the program with that output folder name was ran.
     - type: string.
-    - value: NGSphy_output (default).
+    - value: `NGSphy_output` (default).
 - **`ploidy`**:
     - purpose: refers to the ploidy that the resulting individuals will have. So far it is only possible to generate haploid and diploid individuals.
     - type: number (integer).
@@ -306,6 +299,9 @@ Defines the input data for NGSphy, which consists of 4 different modes:
 ![FIGURE 1: Input modes](img/ngsphy.data.input.modes.png)
 
 *FIGURE 1: Input modes: a) a single gene tree; b) single gene tree with a user-defined ancestral sequence; c) a single gene tree with an anchor sequence and d)  gene-tree distributions (SimPhy output [species-tree simulations])*
+
+### 6.2.1. Input data options
+
 
 **Single gene tree**
 ```
@@ -352,37 +348,37 @@ simphy_filter=true
         3. single gene tree with an anchor sequence.
         4. gene-tree distribution (SimPhy output [species-tree simulations]).
 
-### 6.2.1. Single gene tree
+### 6.2.2. Single gene tree
 
 - **`gene_tree_file`**
     - purpose: path of the gene tree in [Newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html). There must be a single path and a single tree in the file. The name of the file, without extension, must be the same as the name of the tree within the INDELible control file, in the **`[NGSPHYPARTITION]`** option.
     - type: string (path).
-    - format: see specification in [Section 6.2.5. (INDELible control file)](#625-indelible-control-file---ngsphy-version).
+    - format: see specification in [Section 6.2.6. (INDELible control file)](#626-indelible-control-file---ngsphy-version).
 - **`indelible_control_file `**
     - purpose: path for the INDELible control file.
     - type: string (path).
-    - format:  see specification in  [Section 6.2.5. (INDELible control file)](#625-indelible-control-file---ngsphy-version).
+    - format:  see specification in  [Section 6.2.6. (INDELible control file)](#626-indelible-control-file---ngsphy-version).
 
-### 6.2.2. Single gene tree with an user-defined ancestral sequence
+### 6.2.3. Single gene tree with an user-defined ancestral sequence
 
 These options are related to the INDELible run with a user-defined ancestral sequence:
 
 - **`gene_tree_file`**
-    - purpose: same as in [Section 6.2.1. (Single gene tree)](#621-single-gene-tree).
+    - purpose: same as in [Section 6.2.2. (Single gene tree)](#622-single-gene-tree).
     - type: string (path).
 - **`ancestral_sequence_file`**
     - purpose: path to the FASTA file that contains the ancestral sequence.
     - type: string (path).
 - **`indelible_control_file`**
-    - purpose: Same as  [Section 6.2.1. (Single gene tree)](#621-single-gene-tree).
+    - purpose: Same as  [Section 6.2.2. (Single gene tree)](#622-single-gene-tree).
     - type: string (path).
 
-### 6.2.3. Single gene tree with an user-defined anchor sequence
+### 6.2.4. Single gene tree with an user-defined anchor sequence
 
 These options are related to the INDELible run with a user-defined ancestral sequence:
 
 - **`gene_tree_file`**
-    - purpose: same as in [Section 6.2.1. (Single gene tree)](#621-single-gene-tree).
+    - purpose: same as in [Section 6.2.2. (Single gene tree)](#622-single-gene-tree).
     - type: string (path).
 - **`anchor_sequence_file`**
     - purpose: path to the FASTA file that contains the anchor sequence.
@@ -390,29 +386,26 @@ These options are related to the INDELible run with a user-defined ancestral seq
 - **`anchor_tip_label`**
     - purpose: tip label of the gene tree that corresponds to the tip that will be used as  root.
     - type: string.
-    - format: see specification in the [Section 6.2.6. (Single gene-tree file labeling)](#626-single-gene-tree-file--format-and-labeling).
+    - format: see specification in the [Section 6.2.7. (Single gene-tree file labeling)](#627-single-gene-tree-file--format-and-labeling).
 - **`indelible_control_file`**
-    - purpose: Same as [Section 6.2.1. (Single gene tree)](#621-single-gene-tree).
+    - purpose: Same as [Section 6.2.2. (Single gene tree)](#622-single-gene-tree).
     - type: string (path).
 
-#### 6.2.3.1 Re-rooting process
+#### 6.2.4.1 Re-rooting process
 
 
-The re-rooting process consist on taking the defined tip and use it as an outgroup,
-modifying its branch length to 0. This process will transform the tree like the one
-in Figure 2 (left), where we have a tree with 5 tips, with an anchor tip (label 2_0_0 )
-and turn it into Figure 2 (right). Then, the re-rooted tree plus the anchor (known)
-sequence are given to [`indelible-ngsphy`](https://github.com/merlyescalona/indelible-ngsphy),
-with the INDELible control file (format in [Section 6.2.5. (INDELible control file)](#625-indelible-control-file---ngsphy-version)) and it will, with the evolutionary models
-from the control file, simulate the corresponding sequence alignments. The re-rooting
-process consist on taking the defined tip and use it as an outgroup, with branch length 0.
-This process will turn a tree like the following:
+When providing a tip sequence for the alignments simulation, gene-tree has to be re-rooted at the corresponding tip (`anchor_tip_label`), so that alignment simulation can proceed from  the anchor_sequence. Taking Figure 2, this process will transform the tree on the left in the one on the right, using as anchor tip `2_0_0`. The key observation here is that the branch length from node A (used by [`indelible-ngsphy`](https://github.com/merlyescalona/indelible-ngsphy) to start the simulation of the sequences) to tip `2_0_0` has to be zero.
+
+Then, the re-rooted tree plus the anchor (known) sequence are given to
+[`indelible-ngsphy`](https://github.com/merlyescalona/indelible-ngsphy),
+the INDELible control file (format in [Section 6.2.6. (INDELible control file)](#626-indelible-control-file---ngsphy-version)) to simulate the corresponding sequence alignments under  the model from the control file.
+
 
 ![ FIGURE 2: Re-rooting process](img/rerooting.process.png)
 *FIGURE 2: Re-rooting process. Number above branches indicate branch length.*
 
 
-### 6.2.4. Gene-tree distribution (SimPhy output [species-tree simulations])
+### 6.2.5. Gene-tree distribution (SimPhy output [species-tree simulations])
 
 - **`simphy_folder_path`**
     - purpose: path to the folder with SimPhy’s output.
@@ -421,13 +414,13 @@ This process will turn a tree like the following:
     - purpose: prefix used in SimPhy's run.
     - type: string.
 - **`simphy_filter [optional]`**
-    - purpose: filter out the replicates that do not satisfy the required ploidy. For the diploid case the number of gene tree tips per species has to be an even number. See more in Section [6.2.7. (Individual assignment)](#627-individual-assignment).
+    - purpose: filter out the replicates that do not satisfy the required ploidy. For the diploid case the number of gene tree tips per species has to be an even number. See more in Section [6.2.8. (Individual assignment)](#628-individual-assignment).
     - type: boolean.
     - value:
         - `0`, `false`, `off`: don’t filter (default).
         - `1`, `true`, `on`: filter.
 
-#### 6.2.4.1. A valid SimPhy ouput
+#### 6.2.5.1. A valid SimPhy ouput
 
 A detailed description of SimPhy's output can be found in [https://github.com/adamallo/simphy](https://github.com/adamallo/simphy). The SimPhy output required by NGSphy has to include:
 
@@ -436,7 +429,7 @@ A detailed description of SimPhy's output can be found in [https://github.com/ad
 - `<simphy_project_name>.params`: a plain text file summarizing the sampled options.
 - a set of folders with the multiple sequence alignments and the corresponding trees.
 
-### 6.2.5. INDELible Control file - NGSphy version
+### 6.2.6. INDELible Control file - NGSphy version
 
 When the input mode is a single gene tree, it is necessary to have a control file to call INDELible. Here, we use a slightly modified version of the INDELible's control file. To properly set up the configuration file for INDELible, users should refer first to [INDELible’s manual](http://abacus.gene.ucl.ac.uk/software/indelible/manual/). In our version, the file must include the following blocks:
 
@@ -464,11 +457,11 @@ For example, we have a gene tree in the Newick file: `tree1.tree`, where sequenc
 
 > **NOTE**: Examples of the modified INDELible control files can be found under the  `data/indelible` folder in the NGSphy source.
 
-### 6.2.6. Single gene-tree file  format and labeling
+### 6.2.7. Single gene-tree file  format and labeling
 
 Single gene trees in Newick format should have specific tip labels. Tips must follow a  specific format in order to be managed by NGSphy. This format indicates species, locus and individual with the scheme (`X_Y_Z`) where:
 
-- **X** stands for the the species identifier, where `X > 1`
+- **X** stands for the the species identifier, where `X > 0`
 - **Y** for the locus identifier, where `Y > 0`
 - **Z** for the individual identifier, where `Z > 0`
 
@@ -484,8 +477,9 @@ For example, if we  have  3 species and 2 gene copies per species the labels wou
 (((1_0_1:1.0,1_0_0:2.0):1.0, (2_0_1:1.0,2_0_0:1.0)),( (3_0_1:2.0,3_0_0:3.0) ));
 ```
 
-### 6.2.7. Individual assignment
-For haploid individuals, each tip in the gene tree provided will correspond to a single individual. For diploid individuals the number of gene-tree tips per species must be even. In this case, the individuals are generated by randomly sampling without replacement two gene copies from a specific gene-family until all gene tree tips have been assigned to an individual.
+### 6.2.8. Assignment of individuals
+
+In the case of simulations without gene duplication and loss (not yet implemented in NGSphy), for haploid individuals, each tip in the gene tree provided will correspond to a single individual. For diploid individuals the number of gene-tree tips per species must be even. In this case, the individuals are generated by randomly sampling without replacement two gene copies from a specific gene-family until all gene tree tips have been assigned to an individual.
 
 For the gene-tree distribution input mode only, the outgroup in the gene trees is called **`0_0_0`** and has one gene copy. Therefore, for the generation of diploid individuals, the outgroup will be homozygous, obtained by the duplication of the sequence of its gene copy.
 
@@ -494,6 +488,7 @@ The description of the sequence(s) in the final FASTA file of the individual is 
 ```
 >project:repID:locusID:sequence_file_prefix:indID:full_sequence_description
 ```
+
 Where:
 - **`project`**: if using any of the single gene tree input modes, it will be **NGSphy**. For the gene-tree distribution input mode, it will be the name of the SimPhy output folder.
 - **`repID`**: replicate identifier.
@@ -503,6 +498,7 @@ Where:
 - **`full_sequence_description`**: the description of the original sequence.
 
 ## 6.3. [coverage] block
+
 Sequencing coverage can be specified at three different levels: experiment, individual and locus-wide. It is also possible to mimic the variation in coverage expected for targeted sequencing, including off-target loci and taxon-specific effects.
 
 ```
@@ -845,14 +841,15 @@ For coverage related options, keep in mind that there are 2 different situations
 - `-c`, `--rcount`: number of reads/read pairs to be generated per sequence/amplicon (not be used together with -f/--fcov)
 - `-f`, `--fcov`: the fold of read coverage to be simulated or number of reads/read pairs generated for each amplicon.
 
-Here, these parameters will be treated as boolean (true,false) while its expected value
-will be set with the distributions given in the [`[coverage]` block]().  Units will be
+Here, these parameters will be treated as boolean (true,false) while its expected value will be set with the distributions given in the [`[coverage]` block](Manual#63-coverage-block).  Units will be
 reads or depth of coverage according to the ART option selected.
 
 | Parameter     | Value         | Units     |
 |---------------|---------------|-----------|
 | -c, --rcount  | True/on/1     | reads     |
 | -f, --fcov    | False/off/0   | depth (x) |
+
+> **IMPORTANT**: In NGSphy the coverage is defined per individual not per sequence/amplicon.
 
 ## 6.5. [ngs-read-counts] block
 
@@ -874,7 +871,7 @@ reference_alleles_file=/home/myuser/my_reference_alleles.txt
 
 ### 6.5.1. Reference allele file [optional]
 
-Defines which alleles will be used as references to generate the VCF files. The description of the allele sequences follow the labeling explained above in Section 6.2.5 (Single gene-tree file labeling). The content of the file should be formatted as:
+Defines which alleles will be used as references to generate the VCF files. The description of the allele sequences follow the labeling explained above in [Section 6.2.7 (Single gene-tree file labeling)](#627-single-gene--tre-file-format-and-labeling). The content of the file should be formatted as:
 
 ```
 repID, spID,locID, indID
@@ -892,11 +889,11 @@ Where:
 
 #### 6.5.1.1. Example
 
-The simplest case will be when the input is a single tree and all individuals have the same number of loci. So, let’s suppose we want to run NGSphy, with single gene tree inputmode (`inputmode = 1`). The gene tree is the following (as in [Section 6.2.6.](#626-single-gene-tree-file--format-and-labeling)):
+The simplest case will be when the input is a single tree and all individuals have the same number of loci. So, let’s suppose we want to run NGSphy, with single gene tree inputmode (`inputmode = 1`). The gene tree is the following (as in [Section 6.2.7. (Single gene-tree file format and labeling)](#627-single-gene-tree-file--format-and-labeling)):
 
 ![FIGURE 11: Reference allele file, gene tree example](img/ngsphy.gene.tree.labeling.png)
 
-*FIGURE 11: Reference allele file example.*
+*FIGURE 11: Example of gene tree with proper label notation.*
 
 Also, we want to generate read counts, with no errors, and we want to use the gene-tree tip  with label `2_0_1`  as the reference allele. And so, the reference allele file should contain:
 
@@ -1058,7 +1055,7 @@ Folder structure include:
 
 ## 7.1. Alignments
 
-Stores the simulated alignments in FASTA format  (if indels are simulated, there will be a TRUE file with the alignments), together with  INDELible/ INDELible-ngsphy control file, ancestral sequence, and gene trees.
+Stores the simulated sequences in FASTA format, both unaligned (`*.FASTA`) and aligned (`*_TRUE.fasta`) together with  [INDELible](http://abacus.gene.ucl.ac.uk/software/indelible/)/[INDELible-NGSphy](http://github.com/merlyescalona/indelible-ngsphy) control file, ancestral sequence, and gene trees.
 
 ```
 alignments/
@@ -1354,8 +1351,6 @@ Settings:
 		running_times                  :	0
 ```
 
-
-
 ### 7.8.2. Running times file
 
 Stores information related to the time used in each ART run or read-count thread per locus. This file will contain input/output files for each process and its corresponding individual, locus (gene-tree) and replicate (REPID). See more on [Section 6.6.3](#663-running-times-file).
@@ -1405,16 +1400,11 @@ Advances in sequencing technologies have now made very common that datasets for 
 With NGSphy you can generate:
 - haploid individuals from gene-tree distributions
 - diploid individuals from gene-tree distributions
-- genome sequences of haploid individuals from a single gene tree
-- genome sequences of diploid individuals from a single gene tree
-- genome sequences of haploid individuals from a single gene tree and an user-defined ancestral sequence
-- genome sequences of diploid individuals from a single gene tree and an user-defined ancestral sequence
-- genome sequences of haploid individuals from a single gene tree, an user-defined anchor sequence and an anchor tip.
-- genome sequences of diploid individuals from a single gene tree, an user-defined anchor sequence and an anchor tip.
-- NGS Illumina reads of haploid individuals
-- NGS Illumina reads of diploid individuals
-- NGS read counts of haploid individuals
-- NGS read counts of diploid individuals
+- genome sequences of haploid/diploid individuals from a single gene tree
+- genome sequences of haploid/diploid individuals from a single gene tree and an user-defined ancestral sequence
+- genome sequences of haploid/diploid individuals from a single gene tree, an user-defined anchor sequence and an anchor tip.
+- NGS Illumina reads of haploid/diploid individuals
+- NGS read counts of haploid/diploid individuals
 - For the NGS data generation, variation of coverage due to the following:
     - variation across individuals and/or loci
     - targeted-sequencing effects

@@ -7,9 +7,9 @@ You will need a NGSphy settings file and the required files according to the inp
 - For a detailed explanations please search in the [full manual](https://github.com/merlyescalona/ngsphy/wiki/Manual).
 - In the [Wiki](https://github.com/merlyescalona/ngsphy/wiki/) you can you can find tutorials for each of the possible input modes.
 
-# Input/output files
+# 1. Input/output files
 
-## Input
+## 1.1. Input
 
 [Single gene-tree scenario]
 - [NGSPhy settings file](Manual#6-the-settings-file)
@@ -23,7 +23,7 @@ You will need a NGSphy settings file and the required files according to the inp
 - [SimPhy](http://github.com/adamallo/SimPhy) output
 - [reference allele file](Manual#651-reference-allele-file-optional) (optional)
 
-## Output
+## 1.2. Output
 - NGS reads:
     - [FASTQ](https://en.wikipedia.org/wiki/FASTQ_format)
     - [ALN](http://meme-suite.org/doc/clustalw-format.html)
@@ -38,9 +38,9 @@ You will need a NGSphy settings file and the required files according to the inp
 - bash scripts
 
 
-# Input modes
+# 2. Input modes
 
-## Single gene-tree scenarios:
+## 2.1. Single gene-tree scenarios:
 - **inputmode 1**: allows you to generate DNA sequences from a single gene tree, generate haploid or diploid individuals (by random mating within the same species) and produce reads or read counts [[Tutorial 1](Tutorials-setting-examples#1-generating-read-counts-from-a-single-gene-tree)].
 
 
@@ -59,14 +59,14 @@ You will need a NGSphy settings file and the required files according to the inp
 ![inputmode 3](img/ngsphy.inputmode3.png)
 
 
-## Gene-tree/Species-tree distributions
+## 2.2. Gene-tree/Species-tree distributions
 
 - **inputmode 4**: this mode uses the output from [SimPhy](http://github.com/adamallo/SimPhy) to generate reads or reads counts. SimPhy generates distributions of gene trees and species trees under some desired conditions. Each species tree is here considered a replicate. Given replicates with the same number of tips for all the gene trees, within NGSphy you can then filter the species tree replicates if the contained gene trees do not match your requirements for downstream analyses (eg. number of gene-tree tips per species and your (even) requirement if you want to simulate diploids) [[Tutorial 4](Tutorials-setting-examples#4-generating-illumina-reads-from-gene-tree-distribution)].
 
 ![inputmode 4](img/ngsphy.inputmode4.png)
 
 
-# Usage
+# 3. Usage
 
 NGSphy does not have a Graphical User Interface (GUI) and works on the Linux/Mac command line in a non-interactive fashion.
 

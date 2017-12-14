@@ -1,4 +1,5 @@
 Here will be a list of the older manual versions:
+- 20171214 [[PDF (zip)](doc/ngsphy.manual.20171214.zip)]
 - 20171212 [[PDF (zip)](doc/ngsphy.manual.20171212.zip)]
 - 20171011 [[PDF (zip)](doc/ngsphy.manual.20171011.zip)]
 - 20171002 [[PDF (zip)](doc/ngsphy.manual.20171002.zip)]

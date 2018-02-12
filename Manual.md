@@ -918,7 +918,7 @@ reference_alleles_file=/home/myuser/my_reference_alleles.txt
 ### 7.5.1. Reference allele file [optional]
 
 Defines which alleles will be used as references to generate the VCF files. The description
-of the allele sequences follow the labeling explained above in [Section 7.2.7 (Single gene-tree file labeling)](#727-single-gene--tre-file-format-and-labeling). The content of the file should be formatted as:
+of the allele sequences follow the labeling explained above in [Section 7.2.7 (Single gene-tree file labeling)](#727-single-gene--tree-file-format-and-labeling). The content of the file should be formatted as:
 
 ```
 repID, spID,locID, indID

@@ -48,6 +48,7 @@ using the single-sample variant-calling joint-genotyping framework using the Hap
 and GenotypeVCF modules. SNP calls from each replicate were compared to the true variant
 sites, showing that SNP recovery increased very rapidly until 10X, when almost all true
 variants were called (Figure 2).
+
 ![](img/usecase.test.snps.png)
 
 *Figure 2: Called variants and true positives (mean and Q1/Q3) at different depths of coverage. The true number of SNPs is 386. At 100x and 200x only 1 site (average) is not recovered.*
@@ -83,7 +84,6 @@ Following the script file, first we have to state:
 5. Paths for GATK and PICAR jar packages
 6. Coverage levels
 
-
 ```bash
 ################################################################################kjkj
 # PATHS
@@ -97,6 +97,11 @@ PICARD="$HOME/apps/picard/picard.jar"
 referenceFile="$CURRENT_DIR/${CASE_NAME}/reference/reference.fasta"
 coverages=( "2x" "10x" "20x" "100x" "200x")
 ```
+
+Afterwards, we organize the data to run the simulation and the analysis, copying
+the setting files, reference sequence and the reference allele file into the
+analysis folder.
+
 
 ```bash
 ################################################################################
@@ -121,12 +126,20 @@ echo "Moving to the working directory"
 cd ${CURRENT_DIR}/${CASE_NAME}
 ```
 
+In order to be able to make the variant calling analysis, we will need to extract
+the true variants from the dataset, and we do that using NGSphy with the NGS read counts:
+
+
 ```bash
 ################################################################################
 # 1. NGSphy read counts - For true Variants
 ################################################################################
 ngsphy -s files/ngsphy.settings.supp.test2.200x.rc.txt
 ```
+
+We then select the sequence with the label `1_0_0`, and put it into a separate file,
+this will be the reference sequence.
+
 
 ```bash
 ################################################################################
@@ -136,17 +149,12 @@ cat ${CURRENT_DIR}/${CASE_NAME}/NGSphy_test2_200x_RC/alignments/1/ngsphydata_1_T
 cp ${CURRENT_DIR}/${CASE_NAME}/NGSphy_test2_200x_RC/reads/no_error/REPLICATE_1/ngsphydata_1_1_NOERROR.vcf ${CURRENT_DIR}/${CASE_NAME}/files/true.vcf
 ```
 
-```bash
-################################################################################
-# 3. Allele count
-################################################################################
-gacmsa -i ${CURRENT_DIR}/${CASE_NAME}/NGSphy_test2_200x_RC/alignments/1/ngsphydata_1_TRUE.fasta -o ${CURRENT_DIR}/${CASE_NAME}/files/true.ac.txt
+Then we run 100 replicates of NGSphy with the different coverage levels, each:
 
-```
 
 ```bash
 ################################################################################
-# 4. Running NGSphy
+# 3. Running NGSphy
 ################################################################################
 echo "Running NGSphy - 100 replicates - Coverage 2x"
 for replicate in $(seq 1 100); do { time ngsphy -s ${CURRENT_DIR}/${CASE_NAME}/files/ngsphy.settings.supp.test2.2x.txt &> ${CURRENT_DIR}/${CASE_NAME}/files/ngsphy.2x.output; } 2>> ${CURRENT_DIR}/${CASE_NAME}/files/ngsphy.2x.timings; done
@@ -160,18 +168,22 @@ echo "Running NGSphy - 100 replicates - Coverage 200x"
 for replicate in $(seq 1 100); do { time ngsphy -s ${CURRENT_DIR}/${CASE_NAME}/files/ngsphy.settings.supp.test2.200x.txt &> ${CURRENT_DIR}/${CASE_NAME}/files/ngsphy.200x.output; } 2>> ${CURRENT_DIR}/${CASE_NAME}/files/ngsphy.200x.timings; done
 ```
 
+We index the reference with `bwa`,`samtools` and `Picard`:
+
 ```bash
 ################################################################################
-# 5. Indexing reference
+# 4. Indexing reference
 ################################################################################
 bwa index $referenceFile
 samtools faidx $referenceFile
 java -jar -Xmx4G $PICARD CreateSequenceDictionary REFERENCE=$referenceFile OUTPUT="$CURRENT_DIR/${CASE_NAME}/reference/reference.dict"
 ```
 
+Then, map all the datasets to the selected reference:
+
 ```bash
 ################################################################################
-# 6. Mapping
+# 5. Mapping
 ################################################################################
 # Organizational purposes
 for coverageLevel in ${coverages[*]}; do
@@ -196,9 +208,12 @@ done
 bash $CURRENT_DIR/${CASE_NAME}/src/mappings.sh
 ```
 
+Later, sort and covert into BAM files:
+
+
 ```bash
 ################################################################################
-# 7. Sorting + bamming
+# 6. Sorting + bamming
 ################################################################################
 for samFile in $(find ${CURRENT_DIR}/${CASE_NAME}/mappings -type f | grep sam$); do
     echo $samFile
@@ -213,7 +228,7 @@ bash $CURRENT_DIR/${CASE_NAME}/src/bamming.sh
 
 ```bash
 ################################################################################
-# 8. Mark Duplicates
+# 7. Mark Duplicates
 ################################################################################
 summaryFile="$CURRENT_DIR/${CASE_NAME}/files/duplicates.summary.txt"
 for bamFile in $(find ${CURRENT_DIR}/${CASE_NAME}/mappings -type f | grep sorted.bam$); do
@@ -245,9 +260,11 @@ for bamFile in $(find ${CURRENT_DIR}/${CASE_NAME}/mappings -type f | grep sorted
 done
 ```
 
+
+
 ```bash
 ################################################################################
-#9. INDEL REALIGNMENT
+# 8. INDEL REALIGNMENT
 ################################################################################
 for bamFile in $(find ${CURRENT_DIR}/${CASE_NAME}/mappings -type f | grep dedup.bam$| tail -n+1700); do
     echo "$bamFile"
@@ -273,7 +290,7 @@ done
 
 ```bash
 ################################################################################
-# 10. GATK - single call joint genotyping
+# 9. GATK - single call joint genotyping
 ################################################################################
 for bamFile in $(find ${CURRENT_DIR}/${CASE_NAME}/mappings -type f | grep realigned.bam$); do
     echo "$bamFile"
@@ -310,7 +327,7 @@ done
 
 ```bash
 ################################################################################
-# 11 - Count discovered variants
+# 10 - Count discovered variants
 ################################################################################
 mkdir ${CURRENT_DIR}/${CASE_NAME}/varsites/
 numVariantsSummary="${CURRENT_DIR}/${CASE_NAME}/files/numvariants.summary.txt"
@@ -332,7 +349,7 @@ done
 
 ```bash
 ################################################################################
-# 12. get information per coverage on the varibale sites
+# 11. get information per coverage on the varibale sites
 ################################################################################
 for coverageLevel in ${coverages[*]}; do
     find ${CURRENT_DIR}/${CASE_NAME}/varsites/$coverageLevel -name "*.varsites" > ${CURRENT_DIR}/${CASE_NAME}/files/varsites.$coverageLevel.files

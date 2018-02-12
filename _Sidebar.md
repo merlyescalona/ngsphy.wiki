@@ -38,8 +38,11 @@
 10. [[References|Manual#8-references]]
 
 [[Older versions of the manual|Older-versions]]
+
 [[Validation test|Validation-test]]
+
 [[Use case test|Use-case-test]]
+
 [[Tutorials|Tutorials-setting-examples]]
 * [[Generating read counts from a single gene tree (inputmode=1)|Tutorials-setting-examples#1-generating-read-counts-from-a-single-gene-tree]]
 * [[Generating Illumina reads from a single gene tree, using an ancestral sequence (inputmode=2)|Tutorials-setting-examples#2-generating-illumina-reads-from-a-single-gene-tree-using-an-ancestral-sequence]]

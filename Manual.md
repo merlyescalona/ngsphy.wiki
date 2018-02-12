@@ -45,18 +45,19 @@ If using single gene tree inputs, cite also:
 - [reference allele file](#651-reference-allele-file) (optional)
 
 ## 3.2. Output
-- NGS reads:
+- NGS reads (required for downstream analysis):
     - [FASTQ](https://en.wikipedia.org/wiki/FASTQ_format)
     - [ALN](http://meme-suite.org/doc/clustalw-format.html)
     - [BAM](https://samtools.github.io/hts-specs/)
 - read counts:
     - [VCF](https://samtools.github.io/hts-specs/)
-- sequence alignments:
+- sequence alignments (required for downstream analysis):
     - [FASTA](https://en.wikipedia.org/wiki/FASTA_format)
-- coverage variation
+- coverage variation (intermediate files)
     - [CSV](https://en.wikipedia.org/wiki/Comma-separated_values)
-- log files
-- bash scripts
+    - plain text
+- log files (intermediate files)
+- bash scripts (intermediate files)
 
 
 # 4. Installation

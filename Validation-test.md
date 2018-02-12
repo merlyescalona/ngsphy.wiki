@@ -4,6 +4,12 @@ To test whether NGSPhy is working as expected we performed several sanity checks
 Here we describe a particular experiment to check that the simulated alignments have in fact
 evolved under the user-defined gene tree. The simulation process started from the gene tree in
 Figure 1, using the tip `1_0_0` as anchor (i.e., providing a known sequence corresponding to that tip).
+
+![Validation test: Tree](img/validation.test.tree.png)
+
+*Figure 1: Gene-tree with five tips used for the validation. Numbers above the branches represent branch lengths in expected number of substitutions.*
+
+
 We ran 100 replicates of NGSphy in inputmode 3 (single gene tree with user-defined anchor sequence).
 The sequence alignments were simulated under a JC69 model [(Jukes and Cantor, 1969)](https://www.sciencedirect.com/science/article/pii/B9781483232119500097), equal base frequencies
 and a length of 1000 bp. The simulated alignments were used to reconstruct maximum likelihood (ML)
@@ -20,8 +26,6 @@ and what is considered the root node by indelible. To show that this re-rooting 
 and that the generated anchor sequence is identical to the one defined by the user as anchor, we measured the p-distance
 between them. In all cases this distance was zero.
 
-![Validation test: Tree](img/validation.test.tree.png)
-*Figure 1: Gene-tree with five tips used for the validation. Numbers above the branches represent branch lengths in expected number of substitutions.*
 
 # Execution
 Script to run this test is under under [`ngsphy/manuscript/supp.material/scripts/supp.test1.sh`](https://github.com/merlyescalona/ngsphy/blob/master/manuscript/supp.material/scripts/supp.test1.sh)

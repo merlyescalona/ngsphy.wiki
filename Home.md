@@ -7,6 +7,9 @@ NGSphy is a Python open-source tool for the genome-wide simulation of NGS data (
     - [PDF](doc/ngsphy.manual.20171214.zip) (Last version 20171214)
     - [Older versions of the manual](Older-versions)
 - [Getting started](Getting-started)
+- Validation and use case tests:
+    - [Validation test](Validation-test)
+    - [Use case test](Use-case-test)
 - Tutorials (Settings examples)
     - [Read counts from a single gene tree](Tutorials-setting-examples#1-read-counts-from-a-single-gene-tree)
     - [Illumina reads from a single gene tree, with ancestral sequence counts from a single gene tree](Tutorials-setting-examples#2-illumina-reads-from-a-single-gene-tree-with-ancestral-sequence)

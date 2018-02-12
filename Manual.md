@@ -1003,7 +1003,7 @@ threads=4
 
 ### 7.6.2. Cluster execution options (SGE,SLURM)
 
-NGSphy can generate job templates for execution in computational clusters running Sun Grid Engine ([Gentzsch 2001](http://ieeexplore.ieee.org/abstract/document/923173/?reload=true), Oracle Corp.) or
+NGSphy can generate job templates for execution in computational clusters running Sun Grid Engine ([Gentzsch 2001](http://ieeexplore.ieee.org/abstract/document/923173/?reload=true),[ Oracle Corp.](http://www.oracle.com/technetwork/oem/grid-engine-166852.html)) or
 Simple Linux Utility for Resource Management ([Yoo et al. 2003](https://link.springer.com/chapter/10.1007/10968987_3), [https://slurm.schedmd.com/](https://slurm.schedmd.com/)).
 
 In this case, NGSphy generates two files: `project.XXX.sh` (job script) and `project.seedfile.txt`(seed-file for job arrays).
@@ -1126,33 +1126,81 @@ alignments/
 
 ## 8.2. Coverage
 
-This folder will contain comma-separated value (CSV) files with the coverage distribution of each individual per replicate. Each file stores a matrix of shape (number of individuals X number of loci) where each cell corresponds to the depth of coverage of the loci for the specific individual. Format of the filename is:
+This folder will contain two types of files, comma-separated value (CSV) files with the coverage distribution of each individual per replicate, and plain text files with information of the coverage heterogeneity (multipliers). Format of the filenames are:
 
-```
-project.repID.coverage.csv
-```
-
-It will also contain, per replicate, a file with all the multipliers involved in the coverage calculations. Format of the filename is:
-
-```
-project.repID.multipliers.txt
-```
+| **Coverage**               | **Multipliers**               |
+|----------------------------|-------------------------------|
+| project.repID.coverage.csv | project.repID.multipliers.txt |
 
 Where:
-- **`project`**: if using any of the single gene tree input modes, it will be `NGSphy`. For the gene-tree distribution input mode, it will be the name of the SimPhy output folder.
-- **`repID`**: number of the replicate.
+- **project:** if using any of the single gene tree input modes, it will be NGSphy. For the gene-tree distribution input mode, it will be the name of the SimPhy output folder.
+- **repID:** number of the replicate.
 
 Folder structure will look like this:
 
 ```
 coverage/
-    |__SimOhyOutput.1.coverage.csv
-    |__SimOhyOutput.1.multipliers.txt
-    |__SimOhyOutput.2.coverage.csv
-    |__SimOhyOutput.2.multipliers.txt
-    |__SimOhyOutput.3.coverage.csv
-    |__SimOhyOutput.3.multipliers.txt
+    |__SimPhyOutput.1.coverage.csv
+    |__SimPhyOutput.1.multipliers.txt
+    |__SimPhyOutput.2.coverage.csv
+    |__SimPhyOutput.2.multipliers.txt
     ...
+```
+
+The **coverage files**, one per replicate,  store a matrix of shape (number of individuals X number of loci) where each cell corresponds to the depth of coverage of the loci for the specific individual.
+
+
+```
+indID ,L.01 ,L.02 ,L.03 ,L.04
+0 ,4.317, 401.540, 467.337, 0.000
+1 ,7.646, 711.199, 827.737, 0.0
+2 ,6.401, 595.411, 692.976, 0.0
+3 ,10.602, 986.243, 1147.850, 0.0
+4 ,15.316, 1424.710, 1658.165, 0.00
+```
+
+The **multipliers files**, also one per replicate, stores all the multipliers involved in the coverage calculations. These files have 9 sections, starting with a “#” symbol and the name of the section.
+The sections, ordered,  are:
+
+- **Experiment coverage:** shows the expected coverage per replicate.
+- **Locus alpha shapes:** shows the alpha shapes sampled that will be used for the Gamma distribution that will introduced the coverage variation among loci.
+- **Individual alpha shapes:** shows the alpha shapes sampled that will be used for the Gamma distribution that will introduced the coverage variation among individuals.
+- **Locus multipliers:** the sampled multipliers for the loci.
+- **Individual multipliers:** the sampled multipliers for the individuals.
+- **On target loci:** ID of the loci that are considered as on target.
+- **Off target loci:** ID of the loci that are considered as off target.
+- **Not captured loci:** ID of the loci that are considered as not captured.
+- **Taxon decay:** this will match the given taxon specific parameters from the settings file.
+
+An example of this file:
+```
+# Experiment coverage:
+[100.0]
+# Locus alpha shapes:
+0.927251162511
+# Individual alpha shapes:
+1.53083011312
+# Locus Multipliers:
+1       0.834697014116
+2       1.18198759526
+3       0.65934212521
+4       0.678000738762
+5       0.473412350281
+# Individual Multipliers:
+1       0.259996456042
+2       0.816753359147
+3       0.165530070861
+4       1.57630793049
+5       1.3641198608
+# On target loci
+1,3,4
+# Off target loci
+2
+# Not captured loci
+5
+# Taxon decay:
+1,0.5
+2,0.25
 ```
 
 ## 8.3. Ind_labels

@@ -36,6 +36,10 @@ To run this test you need the following files:
 - Tree file: [`ngsphy/data/trees/supp.test1.tree`](https://github.com/merlyescalona/ngsphy/blob/master/data/trees/supp.test1.tree)
 - Anchor sequence file: [`ngsphy/data/sequences/anchor.supp.test1.fasta.tar.gz`](https://github.com/merlyescalona/ngsphy/blob/master/data/sequences/anchor.supp.test1.fasta.tar.gz)
 
+To execute this script it is required to have installed:
+ - [raxml-ng](https://github.com/amkozlov/raxml-ng)
+
+
 Following the script file, first we have to state:
 
 1. Where the NGSphy repository is located
@@ -178,7 +182,4 @@ Which will give us the following plot:
 # References
 - Jukes, T.H. and Cantor, C.R. (1969) Evolution of Protein Molecules. In, Mammalian Protein Metabolism., pp. 21–132.
 - Kuhner, M.K. and Felsenstein, J. (1994) A simulation comparison of phylogeny algorithms under equal and unequal evolutionary rates. Mol. Biol. Evol., 11, 459–468.
-- Li, H. and Durbin, R. (2009) Fast and accurate short read alignment with Burrows-Wheeler transform. Bioinformatics, 25, 1754–1760.
-- Mckenna, A. et al. (2010) The Genome Analysis Toolkit: A MapReduce framework for analyzing next-generation DNA sequencing data. Genome Research, 20, 1297–1303.
 - Robinson, D.F. and Foulds,L.R. (1981) Comparison of phylogenetic trees. Math. Biosci., 53, 131–147.
-- Van der Auwera, G.A. and Carneiro,M.O. (2013) From FastQ data to high‐confidence variant calls: the genome analysis toolkit best practices pipeline. Current protocols in Bioinformatics.

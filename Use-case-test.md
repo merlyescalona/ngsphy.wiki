@@ -19,7 +19,7 @@ for each level). The detailed settings are shown in Table 1.
 
 
 | **Block**     | **Option**                | **Value**                     |
-|---------------|---------------------------̣|-------------------------------|
+|-----------------|-------------------------|-------------------------------|
 | general       | path                      | `./output/<coverage>`         |
 |               | output_folder_path        | `NGSphy_test2_<coverage>`     |
 |               | ploidy                    | 1                             |

@@ -7,6 +7,7 @@ NGSphy to simulate a single sequence alignment from a given gene-tree (Figure 1)
 and from it we generated 100 NGS datasets at different depths of coverage.
 
 ![Use case test tree](usecase.test.tree.png)
+
 *Figure 1: Gene-tree used for the use case simulation. It represents four species with two individuals per species. Numbers above the branches represent branch lengths, in expected number of substitutions.*
 
 The sequence alignments were simulated under a JC69 substitution model [(Jukes and Cantor, 1969)](https://www.sciencedirect.com/science/article/pii/B9781483232119500097), with equal base
@@ -46,7 +47,8 @@ indels and removing PCR duplicates. Variant calling was made with GATK [(Mckenna
 using the single-sample variant-calling joint-genotyping framework using the HaplotypeCaller
 and GenotypeVCF modules. SNP calls from each replicate were compared to the true variant
 sites, showing that SNP recovery increased very rapidly until 10X, when almost all true
-variants were called (Figure 2). All raw data and code is available at https://www.github.com/merlyescalona/ngsphy/manuscript/supp.material/scripts.
+variants were called (Figure 2). All raw data and code is available at
+https://www.github.com/merlyescalona/ngsphy/manuscript/supp.material/scripts.
 
 ![](usecase.test.snps.png)
 

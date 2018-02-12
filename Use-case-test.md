@@ -16,6 +16,7 @@ for each level). The detailed settings are shown in Table 1.
 
 *Table 1: NGSphy settings parameters. <coverage> varies for 2, 10, 20, 100 and 200x.*
 
+
 | **Block**     | **Option**                | **Value**                     |
 | --------------|---------------------------̣|-------------------------------|
 | general       | path                      | `./output/<coverage>`         |
@@ -52,6 +53,8 @@ variants were called (Figure 2). All raw data and code is available at https://w
 *Figure 2: Called variants and true positives (mean and Q1/Q3) at different depths of coverage. The true number of SNPs is 386. At 100x and 200x only 1 site (average) is not recovered.*
 
 # Execution
+
+
 
 # References
 - Jukes, T.H. and Cantor, C.R. (1969) Evolution of Protein Molecules. In, Mammalian Protein Metabolism., pp. 21–132.

@@ -918,7 +918,7 @@ reference_alleles_file=/home/myuser/my_reference_alleles.txt
 ### 7.5.1. Reference allele file [optional]
 
 Defines which alleles will be used as references to generate the VCF files. The description
-of the allele sequences follow the labeling explained above in [Section 7.2.7 (Single gene-tree file labeling)](#727-single-gene--tree-file-format-and-labeling). The content of the file should be formatted as:
+of the allele sequences follow the labeling explained above in [Section 7.2.7 (Single gene-tree file labeling)](Manual#727-single-gene-tree-file--format-and-labeling). The content of the file should be formatted as:
 
 ```
 repID, spID,locID, indID
@@ -1003,7 +1003,8 @@ threads=4
 
 ### 7.6.2. Cluster execution options (SGE,SLURM)
 
-NGSphy can generate job templates for execution in computational clusters running Sun Grid Engine (Gentzsch 2001, Oracle Corp.) or Simple Linux Utility for Resource Management (Yoo et al. 2003, [https://slurm.schedmd.com/](https://slurm.schedmd.com/)).
+NGSphy can generate job templates for execution in computational clusters running Sun Grid Engine ([Gentzsch 2001](http://ieeexplore.ieee.org/abstract/document/923173/?reload=true), Oracle Corp.) or
+Simple Linux Utility for Resource Management ([Yoo et al. 2003](https://link.springer.com/chapter/10.1007/10968987_3), [https://slurm.schedmd.com/](https://slurm.schedmd.com/)).
 
 In this case, NGSphy generates two files: `project.XXX.sh` (job script) and `project.seedfile.txt`(seed-file for job arrays).
 

@@ -1,4 +1,4 @@
-# Validation test: phylogenetic reconstruction from simulated alignments
+# Phylogenetic reconstruction from simulated alignments
 
 To test whether NGSPhy is working as expected we performed several sanity checks and test runs.
 Here we describe a particular experiment to check that the simulated alignments have in fact
@@ -23,10 +23,10 @@ between them. In all cases this distance was zero.
 ![Validation test: Tree])(img/validation.test.tree.png)
 *Figure 1: Gene-tree with five tips used for the validation. Numbers above the branches represent branch lengths in expected number of substitutions.*
 
-## Execution
+# Execution
 Script to run this test is under under [`ngsphy/manuscript/supp.material/scripts/supp.test1.sh`](https://github.com/merlyescalona/ngsphy/blob/master/manuscript/supp.material/scripts/supp.test1.sh)
-and uses the following files:
 
+To run this test you need the following files:
 - NGSphy settings file: [`ngsphy/data/settings/ngsphy.settings.supp.test1.txt`](https://github.com/merlyescalona/ngsphy/blob/master/data/settings/ngsphy.settings.supp.test1.txt)
 - INDELible control file: [`ngsphy/data/indelible/control.supp.test1.txt`](https://github.com/merlyescalona/ngsphy/blob/master/data/indelible/control.supp.test1.txt)
 - Tree file: [`ngsphy/data/trees/supp.test1.tree`](https://github.com/merlyescalona/ngsphy/blob/master/data/trees/supp.test1.tree)
@@ -39,7 +39,7 @@ Following the script file, first we have to state:
 3. The name of the output folder
 4. A random seed number
 
-```
+```bash
 ################################################################################
 # PATHS
 ################################################################################
@@ -52,7 +52,7 @@ MYRANDOMNUM=50426717
 Then, data is organized, output folders are created and data is copied from the repository
 to the corresponding output folders.
 
-```
+```bash
 ################################################################################
 # Data organization
 ################################################################################
@@ -75,30 +75,37 @@ cd ${CURRENT_DIR}/${CASE_NAME}
 
 Later, assuming NGSphy and its dependencies are properly installed, we calle for 100 NGSphy replicates:
 
-```
+```bash
 ################################################################################
 # 1. NGSphy - input mode 3
 ################################################################################
 for item in $(seq 1 100); do
     echo "Running NGSphy replicate $item"
-    { time ngsphy -s files/ngsphy.settings.supp.test1.txt &> ${CURRENT_DIR}/${CASE_NAME}/files/ngsphy.all.output  ;} 2>> ${CURRENT_DIR}/${CASE_NAME}/files/ngsphy.timings
+    { time ngsphy -s files/ngsphy.settings.supp.test1.txt \
+         &> ${CURRENT_DIR}/${CASE_NAME}/files/ngsphy.all.output \
+    ;} 2>> ${CURRENT_DIR}/${CASE_NAME}/files/ngsphy.timings
 done
 ```
 
 Afterwards, we call [raxml-ng](https://github.com/amkozlov/raxml-ng), for each of the generated replicate alignments:
 
-```
+```bash
 ################################################################################
 # 2. raxml-ng
 ################################################################################
 for item in $(find ${CURRENT_DIR}/${CASE_NAME}/output/ -mindepth 3 -maxdepth 3 -type d | grep alignments); do
     echo "Running raxml-ng for replicate $item"
-    { time raxml-ng --all --msa $item/ngsphydata_1_TRUE.fasta --model JC --seed $MYRANDOMNUM &> ${CURRENT_DIR}/${CASE_NAME}/files/raxml-ng.all.output ;} 2>> ${CURRENT_DIR}/${CASE_NAME}/files/raxml-ng.timing
+    { time raxml-ng --all \
+        --msa $item/ngsphydata_1_TRUE.fasta \
+        --model JC \
+        --seed $MYRANDOMNUM \
+        &> ${CURRENT_DIR}/${CASE_NAME}/files/raxml-ng.all.output \
+    ;} 2>> ${CURRENT_DIR}/${CASE_NAME}/files/raxml-ng.timing
 done
 ```
 
 We generate 2 files with the paths for the ML trees from raxml-ng, and for the rerooted trees generated in NGSphy. This is to be able to plot all the results.
-```
+```bash
 ################################################################################
 # Files for R scripts
 ################################################################################

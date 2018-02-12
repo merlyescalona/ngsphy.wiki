@@ -887,7 +887,7 @@ For coverage related options, keep in mind that there are 2 different situations
 - `-f`, `--fcov`: the fold of read coverage to be simulated or number of reads/read pairs generated for each amplicon.
 
 Here, these parameters will be treated as boolean (true,false) while its expected value will be set with the
-istributions given in the [`[coverage]` block](Manual#63-coverage-block).  Units will be
+istributions given in the [`[coverage]` block](Manual#73-coverage-block).  Units will be
 reads or depth of coverage according to the ART option selected.
 
 | Parameter     | Value         | Units     |

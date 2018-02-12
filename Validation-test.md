@@ -20,7 +20,7 @@ and what is considered the root node by indelible. To show that this re-rooting 
 and that the generated anchor sequence is identical to the one defined by the user as anchor, we measured the p-distance
 between them. In all cases this distance was zero.
 
-![Validation test: Tree])(img/validation.test.tree.png)
+![Validation test: Tree](img/validation.test.tree.png)
 *Figure 1: Gene-tree with five tips used for the validation. Numbers above the branches represent branch lengths in expected number of substitutions.*
 
 # Execution

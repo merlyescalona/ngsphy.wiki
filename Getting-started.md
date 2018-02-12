@@ -67,13 +67,13 @@ You will need a NGSphy settings file and the required files according to the inp
 
 # 3. Coverage heterogeneity
 
-NGSphy allows to introduce coverage heterogeneity for three different kind of scenarios, following statistical distributions (more details on [Section 6.3](Manual#63-coverage-block)):
+NGSphy allows to introduce coverage heterogeneity for three different kind of scenarios, following statistical distributions (more details on [Manual - Section 6.3](Manual#63-coverage-block)):
 - **Experiment coverage:** allows to introduce expected coverage for each replicate, and the variation of coverage across individuals and across loci.
     - Available for all input/simulation modes.
 - **Targeted sequencing parameters:** allow the user to emulate the variation in depth of coverage that can occur in a targeted-sequencing experiment. These parameters identify the on-target/off-target loci as well as the number of loci that may not be captured.
-    - Only possible for input mode 4 (gene tree distributions (SimPhy data)).
+    - Only possible for input mode 4 - gene tree distributions (SimPhy data).
 - **Taxon-specific effects:** allows the user to define of coverage variation for specific taxa. It can be used for example to emulate a decay in coverage, related to the phylogenetic distance of the a species to the reference species used to build the target-loci probes.
-    - Available for all input/simulation modes
+    - Available for all input/simulation modes.
 
 
 # 4. Usage

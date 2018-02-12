@@ -6,7 +6,7 @@ University of Vigo, Spain, http://darwin.uvigo.es
 
 # 1. About NGSphy
 
-NGSphy is a Python open-source tool for the genome-wide simulation of NGS data (read counts or Illumina reads) obtained from thousands of gene families evolving under a common species tree, with multiple haploid and/or diploid individuals per species, where sequencing coverage (depth) heterogeneity can vary among species, individuals and loci, including off-target or uncaptured loci.
+NGSphy is a Python open-source tool for the genome-wide simulation of NGS data (read counts or Illumina reads) obtained from thousands of gene families evolving under a common species tree, with multiple haploid and/or diploid individuals per species, where sequencing coverage (depth) heterogeneity can vary among species, individuals and loci, including off target or uncaptured loci.
 
 # 2. Citation
 
@@ -33,16 +33,16 @@ If using single gene tree inputs, cite also:
 ## 3.1. Input
 
 [Single gene-tree scenario]
-- [NGSPhy settings file](#6-the-settings-file)
-- [INDELible control file](#625-indelible-control-file--ngsphy-version)
+- [NGSPhy settings file](#7-the-settings-file)
+- [INDELible control file](#725-indelible-control-file--ngsphy-version)
 - [Newick file](http://evolution.genetics.washington.edu/phylip/newicktree.html) with single gene tree
 - ancestral sequence file ([FASTA](https://en.wikipedia.org/wiki/FASTA_format)) (optional)
-- [reference allele file](#651-reference-allele-file) (optional)
+- [reference allele file](#751-reference-allele-file) (optional)
 
 [Species-tree scenario]
-- [NGSPhy settings file](#6-the-settings-file)
+- [NGSPhy settings file](#7-the-settings-file)
 - [SimPhy](https://github.com/adamallo/SimPhy) output
-- [reference allele file](#651-reference-allele-file) (optional)
+- [reference allele file](#751-reference-allele-file) (optional)
 
 ## 3.2. Output
 - NGS reads (required for downstream analysis):
@@ -56,20 +56,30 @@ If using single gene tree inputs, cite also:
 - coverage variation (intermediate files)
     - [CSV](https://en.wikipedia.org/wiki/Comma-separated_values)
     - plain text
-- log files (intermediate files)
-- bash scripts (intermediate files)
+- log files (intermediate output)
+- bash scripts (intermediate output)
 
 
-# 4. Installation
+# 4. Coverage heterogeneity
 
-## 4.1 Computer requirements
+NGSphy allows to introduce coverage heterogeneity for three different kind of scenarios, following statistical distributions (more details on [Manual - Section 7.3](Manual#73-coverage-block)):
+- **Experiment coverage:** allows to introduce expected coverage for each replicate, and the variation of coverage across individuals and across loci.
+    - Available for all input/simulation modes.
+- **Targeted sequencing parameters:** allow the user to emulate the variation in depth of coverage that can occur in a targeted-sequencing experiment. These parameters identify the on target/off target loci as well as the number of loci that may not be captured.
+    - Only possible for input mode 4 - gene tree distributions (SimPhy data).
+- **Taxon-specific effects:** allows the user to define of coverage variation for specific taxa. It can be used for example to emulate a decay in coverage, related to the phylogenetic distance of the a species to the reference species used to build the target-loci probes.
+    - Available for all input/simulation modes.
+
+# 5. Installation
+
+## 5.1 Computer requirements
 
 NGSphy has been developed for Linux/MAC environments with Python `2.7`.
 
-## 4.2 NGSphy
+## 5.2 NGSphy
 
 To install NGSphy you need to:
-- clone its git repository and download the required third-party software ([Section 4.3](#43-third-party-software)):
+- clone its git repository and download the required third-party software ([Section 5.3](#53-third-party-software)):
 
 ```
 # 1. Clone NGSphy repository
@@ -82,7 +92,7 @@ sudo python setup.py install # if user has sudoer permissions
 
 ```
 
-- or install NGSphy through `pip` and download the required third-party software ([Section 4.3](#43-third-party-software)):
+- or install NGSphy through `pip` and download the required third-party software ([Section 5.3](#53-third-party-software)):
 
 [![PyPI version](https://badge.fury.io/py/ngsphy.svg)](https://badge.fury.io/py/ngsphy)
 
@@ -100,9 +110,9 @@ cd ngsphy/scripts
 chmod +x ngsphy
 ```
 
-## 4.3 Third-party software
+## 5.3 Third-party software
 
-### 4.3.1 ART  (for Illumina reads generation)
+### 5.3.1 ART  (for Illumina reads generation)
 
 ART is a set of simulation tools to generate synthetic next-generation sequencing reads.  You can download it from:
 
@@ -124,7 +134,7 @@ cd art_src_MountRainier_Linux/
 make
 ```
 
-### 4.3.2 INDELible (for sequence generation)
+### 5.3.2 INDELible (for sequence generation)
 
 INDELible is an application for sequence simulation. You can download it from:
 
@@ -172,7 +182,7 @@ mv indelible_1.03_OSX_intel indelible
 chmod +x indelible
 ```
 
-### 4.3.3. Modified INDELible - NGSphy version (for sequence generation with known ancestral sequence)
+### 5.3.3. Modified INDELible - NGSphy version (for sequence generation with known ancestral sequence)
 
 This is version of INDELible we have modified to allow the **use of a given ancestral sequence as root**.
 It can be obtained from cloning its repository:
@@ -198,7 +208,7 @@ mv indelible-ngsphy_OSX_intel_i386 indelible-ngsphy
 chmod +x indelible-ngsphy
 ```
 
-### 4.3.4. SimPhy (multiple gene trees evolved under a species tree)
+### 5.3.4. SimPhy (multiple gene trees evolved under a species tree)
 SimPhy can be obtained from cloning its repository and installing its dependencies. Detailed, information on how to install SimPhy [here](https://github.com/adamallo/SimPhy/wiki/Manual#4-obtaining-simphy).
 
 ```
@@ -206,7 +216,7 @@ SimPhy can be obtained from cloning its repository and installing its dependenci
 git clone https://github.com/adamallo/SimPhy.git
 ```
 
-## 4.4. Adding NGSphy and third-party software to the path
+## 5.4. Adding NGSphy and third-party software to the path
 Once all software has been installed, it must be added to the path.
 
 First you have to add the lines below to the  `~/.bashrc` (or `~/.bash_profile` according to user's environment) file to keep the changes permanently.
@@ -227,7 +237,7 @@ source ~/.bashrc
 # source ~/.bash_profile
 ```
 
-# 5. Usage
+# 6. Usage
 
 NGSphy does not have a Graphical User Interface (GUI) and works on the Linux/Mac command line in a non-interactive fashion.
 
@@ -254,7 +264,7 @@ usage: ngsphy  [-s <settings_file_path>]
 
 > **NOTE**: Examples of the settings file can be found under the  `data/settings` folder in the NGSphy source.
 
-# 6. The settings file
+# 7. The settings file
 
 NGSphy requires a settings file “settings.txt”  that specifies the different options and parameter values for the simulations. A settings file with a different name can be specified with the `-s/--settings` option. The information in the settings file is organized in 6 optional/required blocks:
 
@@ -265,7 +275,7 @@ NGSphy requires a settings file “settings.txt”  that specifies the different
 5. **`[ngs-read-counts]`**: specifies parameters for read counts (optional).
 6. **`[execution]`**: describes how the execution of the whole process will be made (optional).
 
-## 6.1. [general] block
+## 7.1. [general] block
 
 Stores general parameters for each NGSphy run.
 
@@ -293,7 +303,7 @@ ploidy=1
     - values: value in the closed-interval [0, 2^32 - 1]
 
 
-## 6.2. [data] block
+## 7.2. [data] block
 
 Defines the input data for NGSphy, which consists of 4 different modes:
 
@@ -301,7 +311,7 @@ Defines the input data for NGSphy, which consists of 4 different modes:
 
 *FIGURE 1: Input modes: a) a single gene tree; b) single gene tree with a user-defined ancestral sequence; c) a single gene tree with an anchor sequence and d)  gene-tree distributions (SimPhy output [species-tree simulations])*
 
-### 6.2.1. Input data options
+### 7.2.1. Input data options
 
 
 **Single gene tree**
@@ -349,37 +359,38 @@ simphy_filter=true
         3. single gene tree with an anchor sequence.
         4. gene-tree distribution (SimPhy output [species-tree simulations]).
 
-### 6.2.2. Single gene tree
+### 7.2.2. Single gene tree
 
 - **`gene_tree_file`**
-    - purpose: path of the gene tree in [Newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html). There must be a single path and a single tree in the file. The name of the file, without extension, must be the same as the name of the tree within the INDELible control file, in the **`[NGSPHYPARTITION]`** option.
+    - purpose: path of the gene tree in [Newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html). There must be a single path and a single tree in the file.
+The name of the file, without extension, must be the same as the name of the tree within the INDELible control file, in the **`[NGSPHYPARTITION]`** option.
     - type: string (path).
-    - format: see specification in [Section 6.2.6. (INDELible control file)](#626-indelible-control-file---ngsphy-version).
+    - format: see specification in [Section 6.2.6. (INDELible control file)](#726-indelible-control-file---ngsphy-version).
 - **`indelible_control_file `**
     - purpose: path for the INDELible control file.
     - type: string (path).
-    - format:  see specification in  [Section 6.2.6. (INDELible control file)](#626-indelible-control-file---ngsphy-version).
+    - format:  see specification in  [Section 6.2.6. (INDELible control file)](#726-indelible-control-file---ngsphy-version).
 
-### 6.2.3. Single gene tree with an user-defined ancestral sequence
+### 7.2.3. Single gene tree with an user-defined ancestral sequence
 
 These options are related to the INDELible run with a user-defined ancestral sequence:
 
 - **`gene_tree_file`**
-    - purpose: same as in [Section 6.2.2. (Single gene tree)](#622-single-gene-tree).
+    - purpose: same as in [Section 6.2.2. (Single gene tree)](#722-single-gene-tree).
     - type: string (path).
 - **`ancestral_sequence_file`**
     - purpose: path to the FASTA file that contains the ancestral sequence.
     - type: string (path).
 - **`indelible_control_file`**
-    - purpose: Same as  [Section 6.2.2. (Single gene tree)](#622-single-gene-tree).
+    - purpose: Same as  [Section 6.2.2. (Single gene tree)](#722-single-gene-tree).
     - type: string (path).
 
-### 6.2.4. Single gene tree with an user-defined anchor sequence
+### 7.2.4. Single gene tree with an user-defined anchor sequence
 
 These options are related to the INDELible run with a user-defined ancestral sequence:
 
 - **`gene_tree_file`**
-    - purpose: same as in [Section 6.2.2. (Single gene tree)](#622-single-gene-tree).
+    - purpose: same as in [Section 6.2.2. (Single gene tree)](#722-single-gene-tree).
     - type: string (path).
 - **`anchor_sequence_file`**
     - purpose: path to the FASTA file that contains the anchor sequence.
@@ -387,25 +398,25 @@ These options are related to the INDELible run with a user-defined ancestral seq
 - **`anchor_tip_label`**
     - purpose: tip label of the gene tree that corresponds to the tip that will be used as  root.
     - type: string.
-    - format: see specification in the [Section 6.2.7. (Single gene-tree file labeling)](#627-single-gene-tree-file--format-and-labeling).
+    - format: see specification in the [Section 6.2.7. (Single gene-tree file labeling)](#727-single-gene-tree-file--format-and-labeling).
 - **`indelible_control_file`**
-    - purpose: Same as [Section 6.2.2. (Single gene tree)](#622-single-gene-tree).
+    - purpose: Same as [Section 6.2.2. (Single gene tree)](#722-single-gene-tree).
     - type: string (path).
 
-#### 6.2.4.1 Re-rooting process
+#### 7.2.4.1 Re-rooting process
 
 If the user wants to use a tip sequence as the root for the alignment simulation (`anchor_sequence`),
 the gene tree has to be re-rooted (`anchor_tip_label`), so that simulation can proceed using the `anchor_sequence` as the root node.
 In the example shown in Figure 1, NGSphy would transform the tree on the left into the one on the right, using as anchor tip `2_0_0`.
 The key observation here is that the branch length from node A to tip `2_0_0` has to become zero. Then, the re-rooted tree plus the anchor (known)
 sequence are given to [`indelible-ngsphy`](https://github.com/merlyescalona/indelible-ngsphy), with the INDELible control file (format in
-[Section 6.2.6. (INDELible control file)](#626-indelible-control-file---ngsphy-version)) to simulate the corresponding sequence alignments under  the model from the control file.
+[Section 6.2.6. (INDELible control file)](#726-indelible-control-file---ngsphy-version)) to simulate the corresponding sequence alignments under  the model from the control file.
 
 ![ FIGURE 2: Re-rooting process](img/rerooting.process.png)
 *FIGURE 2: Re-rooting process. Number above branches indicate branch length.*
 
 
-### 6.2.5. Gene-tree distribution (SimPhy output [species-tree simulations])
+### 7.2.5. Gene-tree distribution (SimPhy output [species-tree simulations])
 
 - **`simphy_folder_path`**
     - purpose: path to the folder with SimPhy’s output.
@@ -414,13 +425,13 @@ sequence are given to [`indelible-ngsphy`](https://github.com/merlyescalona/inde
     - purpose: prefix used in SimPhy's run.
     - type: string.
 - **`simphy_filter [optional]`**
-    - purpose: filter out the replicates that do not satisfy the required ploidy. For the diploid case the number of gene tree tips per species has to be an even number. See more in Section [6.2.8. (Individual assignment)](#628-assignment-of-individuals).
+    - purpose: filter out the replicates that do not satisfy the required ploidy. For the diploid case the number of gene tree tips per species has to be an even number. See more in Section [6.2.8. (Individual assignment)](#728-assignment-of-individuals).
     - type: boolean.
     - value:
         - `0`, `false`, `off`: don’t filter (default).
         - `1`, `true`, `on`: filter.
 
-#### 6.2.5.1. A valid SimPhy ouput
+#### 7.2.5.1. A valid SimPhy ouput
 
 A detailed description of SimPhy's output can be found in [https://github.com/adamallo/simphy](https://github.com/adamallo/simphy). The SimPhy output required by NGSphy has to include:
 
@@ -429,7 +440,7 @@ A detailed description of SimPhy's output can be found in [https://github.com/ad
 - `<simphy_project_name>.params`: a plain text file summarizing the sampled options.
 - a set of folders with the multiple sequence alignments and the corresponding trees.
 
-### 6.2.6. INDELible Control file - NGSphy version
+### 7.2.6. INDELible Control file - NGSphy version
 
 When the input mode is a single gene tree, it is necessary to have a control file to call INDELible. Here, we use a slightly modified version of the INDELible's control file. To properly set up the configuration file for INDELible, users should refer first to [INDELible’s manual](http://abacus.gene.ucl.ac.uk/software/indelible/manual/). In our version, the file must include the following blocks:
 
@@ -440,12 +451,12 @@ When the input mode is a single gene tree, it is necessary to have a control fil
 
 > **NOTE**: Including a wrong number of blocks or other type of blocks will result in an error message and will terminate NGSPhy execution.
 
-#### 6.2.6.1. Block definitions
+#### 7.2.6.1. Block definitions
 - **`[TYPE]`** standard INDELible specification.
 - **`[SETTINGS]`** standard INDELible specification.
 - **`[MODEL]`** standard INDELible specification.
 - **`[NGSPHYPARTITION]`** this block defines:
-    - the gene tree for INDELible (this name has to be the same as the Newick file used as input (see [Section 6.2](#62-data-block)).
+    - the gene tree for INDELible (this name has to be the same as the Newick file used as input (see [Section 7.2](#72-data-block)).
     - the substitution model for INDELible. This name must match the name of the model used in the previous  **`[MODEL]`** block.
     - the sequence length.
 
@@ -457,7 +468,7 @@ For example, we have a gene tree in the Newick file: `tree1.tree`, where sequenc
 
 > **NOTE**: Examples of the modified INDELible control files can be found under the  `data/indelible` folder in the NGSphy source.
 
-### 6.2.7. Single gene-tree file  format and labeling
+### 7.2.7. Single gene-tree file  format and labeling
 
 Single gene trees in Newick format should have specific tip labels. Tips must follow a  specific format in order to be managed by NGSphy. This format indicates species, locus and individual with the scheme (`X_Y_Z`) where:
 
@@ -477,7 +488,7 @@ For example, if we  have  3 species and 2 gene copies per species the labels wou
 (((1_0_1:1.0,1_0_0:2.0):1.0, (2_0_1:1.0,2_0_0:1.0)),( (3_0_1:2.0,3_0_0:3.0) ));
 ```
 
-### 6.2.8. Assignment of individuals
+### 7.2.8. Assignment of individuals
 
 For haploid individuals, each tip in the gene tree provided will correspond to a single individual.
 For diploid individuals the number of gene-tree tips per species must be even. In this case,
@@ -502,23 +513,23 @@ Where:
 - **`sequence_file_prefix`**: if using any of the single gene tree input modes, it will be **ngsphydata**. For the gene-tree distribution input mode, it will be the simphy_data_prefix.
 - **`full_sequence_description`**: the description of the original sequence.
 
-## 6.3. [coverage] block
+## 7.3. [coverage] block
 
-Sequencing coverage can be specified at three different levels: experiment, individual and locus-wide. It is also possible to mimic the variation in coverage expected for targeted sequencing, including off-target loci and taxon-specific effects.
+Sequencing coverage can be specified at three different levels: experiment, individual and locus-wide. It is also possible to mimic the variation in coverage expected for targeted sequencing, including off target loci and taxon-specific effects.
 
 ```
 [coverage]
 experiment=F:100
 individual=LN:1.2,1
 locus=LN:1.3,1
-offtarget=0.4, 0.01 # 40% loci are off-target, will have 1% of the coverage
+offtarget=0.4, 0.01 # 40% loci are off target, will have 1% of the coverage
 notcaptured=0.5
 taxon= 1,0.5;2:0.25
 ```
 
-### 6.3.1. Sampling notation
+### 7.3.1. Sampling notation
 
-The parameters that will define the coverage in NGSphy have to be provided using a specific notation in order to define statistical distributions and dependency between arguments. The sampling notation is structured as a particular statistical distribution (see [code for the statistical distribution](#632-statistical-distributions)), followed by a colon and a list of comma-separated parameter values:
+The parameters that will define the coverage in NGSphy have to be provided using a specific notation in order to define statistical distributions and dependency between arguments. The sampling notation is structured as a particular statistical distribution (see [code for the statistical distribution](#732-statistical-distributions)), followed by a colon and a list of comma-separated parameter values:
 
 ```
 distribution_code:param1,param2, ...
@@ -552,7 +563,7 @@ NB:100,10
 
 *FIGURE 5: Sampling notation example. Negative Binomial distribution.*
 
-### 6.3.2. Statistical distributions
+### 7.3.2. Statistical distributions
 
 | Distribution              | Code  | Num. parameters | Parameters | Description      |
 |---------------------------|-------|-------|-----------|-----------------------------|
@@ -567,19 +578,19 @@ NB:100,10
 | Uniform                   | `u/U`   |   `2`   |   min,max      |    minimum (included), maximum (excluded)   |
 
 
-### 6.3.3. Coverage options
+### 7.3.3. Coverage options
 
 - **`experiment`**
     - purpose: expected depth of coverage for a specific replicate.
-    - type: fixed value or statistical [distribution](#632-statistical-distributions).
+    - type: fixed value or statistical [distribution](#732-statistical-distributions).
 - **`locus [optional]`**
     - purpose: variation of expected coverage between loci.
-    - type: fixed value or statistical [distribution](#632-statistical-distributions).
+    - type: fixed value or statistical [distribution](#732-statistical-distributions).
 - **`individual [optional]`**
     - purpose: variation of expected coverage between individuals.
-    - type: fixed value or statistical [distribution](#632-statistical-distributions).
+    - type: fixed value or statistical [distribution](#732-statistical-distributions).
 - **`offtarget [optional]`**
-    - purpose: related to targeted-sequencing experiments; percentage of loci that will be considered off-target (captured and sequenced but not originally targeted); expected coverage will be a proportion of the sampled coverage.
+    - purpose: related to targeted-sequencing experiments; percentage of loci that will be considered off target (captured and sequenced but not originally targeted); expected coverage will be a proportion of the sampled coverage.
     - type: 1 pair (`proportionLoci`, `proportionCoverage`).
     - values:
         - **proportionLoci**: number (float)  in the closed interval `[0,1]`.
@@ -599,17 +610,26 @@ NB:100,10
 taxon=speciesID1,coverageProportion1; speciesID2,coverageProportion2 ...
 ```
 
-### 6.3.4. Coverage sampling strategy
+### 7.3.4. Coverage sampling strategy
 
-The **experiment-wide** coverage is sampled for each replicate from the specified statistical distribution, and this value becomes the expected coverage for every loci and individual in that replicate. For example, if `experiment=P:100`, we might sample a value of `104` for replicate `1`, so the expected coverage would be `104x` for that particular experiment.
+The **experiment-wide** coverage is sampled for each replicate from the specified statistical distribution,
+and this value becomes the expected coverage for every loci and individual in that replicate. For example,
+if `experiment=P:100`, we might sample a value of `104` for replicate `1`, so the expected coverage would
+be `104x` for that particular experiment.
 
 ![FIGURE 6: Experiment-wide example](img/ngsphy.coverage.sampling.experiment.png)
 
 *FIGURE 6: Experiment-wide coverage sampling example.*
 
-An **individual-wide** coverage multiplier is sampled for each individual within a given replicate. The value indicated in the settings file is in fact a hyper-parameter that controls a specific hyper-distribution from which a single value is sampled per replicate. For that replicate, this value will become the shape of a Gamma distribution with `mean = 1`, from which a multiplier is sampled for each individual.
+An **individual-wide** coverage multiplier is sampled for each individual within a given replicate.
+The value indicated in the settings file is in fact a hyper-parameter that controls a specific hyper-distribution from
+which a single value is sampled per replicate. For that replicate, this value will become the shape of a Gamma
+distribution with `mean = 1`, from which a multiplier is sampled for each individual.
 
-In exactly the same manner, a **locus-wide** coverage multiplier is sampled for each locus within a given replicate. The value indicated in the settings file is again a hyper-parameter that controls a specific hyper-distribution from which a single value is sampled per replicate. For that replicate, this value will become the shape of a Gamma distribution with `mean = 1`, from which a multiplier is sampled for each loci.
+In exactly the same manner, a **locus-wide** coverage multiplier is sampled for each locus within
+a given replicate. The value indicated in the settings file is again a hyper-parameter that controls
+a specific hyper-distribution from which a single value is sampled per replicate. For that replicate,
+this value will become the shape of a Gamma distribution with `mean = 1`, from which a multiplier is sampled for each loci.
 
 For example, imagine we have `2` replicates, `2` loci, `2` individuals and input the following coverage settings:
 
@@ -663,7 +683,10 @@ Coverage variation before locus/individual multipliers:
   </tr>
 </table>
 
-Afterwards, we sample the **locus-wide** rate multipliers from the hyper-distribution, in this case a Log Normal with `mean = 1.2` and `standard deviation = 1`  (`locrep1 a`,`locrep2 a`). This, give us the shape of the  Gamma distribution with `mean = 1` from which we sample the rate multipliers, as many as loci  (`locAm`, `locBm`).
+Afterwards, we sample the **locus-wide** rate multipliers from the hyper-distribution, in
+this case a Log Normal with `mean = 1.2` and `standard deviation = 1`  (`locrep1 a`,`locrep2 a`).
+This, give us the shape of the  Gamma distribution with `mean = 1` from which we sample the
+rate multipliers, as many as loci  (`locAm`, `locBm`).
 
 ![FIGURE 8: Locus-wide example](img/ngsphy.coverage.sampling.experiment.3.png)
 
@@ -710,7 +733,10 @@ Coverage variation after locus-wide multipliers:
   </tr>
 </table>
 
-Next, we get  the **individual-wide** rate multipliers, sampling from the hyper-distribution, an Exponential with `rate = 1`  (`indwrep1 a`, `indwrep2 a`). This, give us the shape of the  Gamma distribution with `mean = 1` from which we sample the rate multipliers, as many as individuals  (`indAm`, `indBm`).
+Next, we get  the **individual-wide** rate multipliers, sampling from the hyper-distribution,
+an Exponential with `rate = 1`  (`indwrep1 a`, `indwrep2 a`). This, give us the shape of the
+Gamma distribution with `mean = 1` from which we sample the rate multipliers, as many as individuals  (`indAm`, `indBm`).
+
 
 ![FIGURE 9: Individual-wide example](img/ngsphy.coverage.sampling.experiment.4.png)
 
@@ -755,13 +781,20 @@ Next, we get  the **individual-wide** rate multipliers, sampling from the hyper-
   </tr>
 </table>
 
-**Targeted sequencing** parameters allow the user to emulate the variation in depth of coverage that can occur in a targeted-sequencing experiment. This is possible when using gene tree distributions (SimPhy project) as input data. These parameters identify the on-target/off-target loci as well as the number of loci that may not be captured. While on-target loci will keep their expected coverage, the off-target fraction will have a (user-defined) fraction of this. The not-captured indicates the fraction of targeted loci that will not be captured, and its expected coverage will be `0x`. For example, if we have `2` replicates, `3` loci, and input the following coverage:
+**Targeted sequencing** parameters allow the user to emulate the variation in depth of
+coverage that can occur in a targeted-sequencing experiment. This is possible when using
+gene tree distributions (SimPhy project) as input data. These parameters identify the
+on target/off target loci as well as the number of loci that may not be captured. While
+on target loci will keep their expected coverage, the off target fraction will have a
+(user-defined) fraction of this. The not-captured indicates the fraction of targeted
+loci that will not be captured, and its expected coverage will be `0x`. For example,
+if we have `2` replicates, `3` loci, and input the following coverage:
 
 ```
 [coverage]
 experiment-wide: P:100
-off-target=0.33 0.1
-notcaptured=0.5 # half of the on-target
+off target=0.33 0.1
+notcaptured=0.5 # half of the on target
 ```
 
 If we consider the same coverage sampling as before, `P:100`:
@@ -778,21 +811,21 @@ If we consider the same coverage sampling as before, `P:100`:
   <tr>
     <td rowspan="3">1</td>
     <td>A</td>
-    <td>on-target</td>
+    <td>on target</td>
     <td>105</td>
     <td>1</td>
     <td>105</td>
   </tr>
   <tr>
       <td>B</td>
-      <td>on-target, not captured</td>
+      <td>on target, not captured</td>
       <td>105</td>
       <td>0</td>
       <td>0</td>
   </tr>
   <tr>
       <td>C</td>
-      <td>off-target</td>
+      <td>off target</td>
       <td>105</td>
       <td>0.1</td>
       <td>10.5</td>
@@ -800,28 +833,31 @@ If we consider the same coverage sampling as before, `P:100`:
   <tr>
     <td rowspan="3">2</td>
     <td>A</td>
-    <td>on-target</td>
+    <td>on target</td>
     <td>92</td>
     <td>1</td>
     <td>92</td>
   </tr>
   <tr>
       <td>B</td>
-      <td>on-target, not captured</td>
+      <td>on target, not captured</td>
       <td>92</td>
       <td>0</td>
       <td>0</td>
   </tr>
   <tr>
       <td>C</td>
-      <td>off-target</td>
+      <td>off target</td>
       <td>92</td>
       <td>0.1</td>
       <td>9.2</td>
   </tr>
 </table>
 
-**Taxon-specific** effects allows the user to define of coverage variation for specific taxa. It can be used for example to emulate a decay in coverage, related to the phylogenetic distance of the a species to the reference species used to build the target-loci probes (Bragg et al, 2016) (this is sometimes called phylogenetic decay)  or in a more general context for particular sample conditions (low amount of DNA, museum specimens, etc. ).
+**Taxon-specific** effects allows the user to define of coverage variation for specific taxa. It can be used for
+example to emulate a decay in coverage, related to the phylogenetic distance of the a species to the reference
+species used to build the target-loci probes [(Bragg et al, 2016)](https://www.ncbi.nlm.nih.gov/pubmed/26215687) (this is sometimes called phylogenetic decay)
+or in a more general context for particular sample conditions (low amount of DNA, museum specimens, etc. ).
 
 ![FIGURE 10: Taxon-specific explanation](img/ngsphy.taxon.specific.png)
 
@@ -835,18 +871,23 @@ experiment: F:60
 taxon=1,0.5; 2,0.25
 ```
 
-Meaning that, if the expected coverage for the experiment is `60x`, individuals from the species `speciesID = 1`, will have a coverage of `30x` (`50%` of the expected coverage) and the individuals from the species `speciesID = 2`, will have coverage of `15x` (`25%` of the expected coverage).
+Meaning that, if the expected coverage for the experiment is `60x`, individuals from the species `speciesID = 1`,
+will have a coverage of `30x` (`50%` of the expected coverage) and the individuals from the species `speciesID = 2`,
+will have coverage of `15x` (`25%` of the expected coverage).
 
-## 6.4. [ngs-reads-art] block
+## 7.4. [ngs-reads-art] block
 
-Defines the options for [ART](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/). If the user specifies here any input (`in`,`i`) or output (`out`,`o`) arguments, these will be ignored since these values will be auto-generated.
+Defines the options for [ART](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/).
+If the user specifies here any input (`in`,`i`) or output (`out`,`o`) arguments, these will be ignored since
+these values will be auto-generated.
 
 For coverage related options, keep in mind that there are 2 different situations:
 
 - `-c`, `--rcount`: number of reads/read pairs to be generated per sequence/amplicon (not be used together with -f/--fcov)
 - `-f`, `--fcov`: the fold of read coverage to be simulated or number of reads/read pairs generated for each amplicon.
 
-Here, these parameters will be treated as boolean (true,false) while its expected value will be set with the distributions given in the [`[coverage]` block](Manual#63-coverage-block).  Units will be
+Here, these parameters will be treated as boolean (true,false) while its expected value will be set with the
+istributions given in the [`[coverage]` block](Manual#63-coverage-block).  Units will be
 reads or depth of coverage according to the ART option selected.
 
 | Parameter     | Value         | Units     |
@@ -856,7 +897,7 @@ reads or depth of coverage according to the ART option selected.
 
 > **IMPORTANT**: In NGSphy the coverage is defined per individual not per sequence/amplicon.
 
-## 6.5. [ngs-read-counts] block
+## 7.5. [ngs-read-counts] block
 
 Generates a VCF file per locus per replicate, that contains the variable positions, haplotype/genotype and likelihoods.
 
@@ -874,9 +915,10 @@ reference_alleles_file=/home/myuser/my_reference_alleles.txt
     - purpose: identifiers of the sequences used as reference for the variable sites.
     - type: string (path).
 
-### 6.5.1. Reference allele file [optional]
+### 7.5.1. Reference allele file [optional]
 
-Defines which alleles will be used as references to generate the VCF files. The description of the allele sequences follow the labeling explained above in [Section 6.2.7 (Single gene-tree file labeling)](#627-single-gene--tre-file-format-and-labeling). The content of the file should be formatted as:
+Defines which alleles will be used as references to generate the VCF files. The description
+of the allele sequences follow the labeling explained above in [Section 7.2.7 (Single gene-tree file labeling)](#727-single-gene--tre-file-format-and-labeling). The content of the file should be formatted as:
 
 ```
 repID, spID,locID, indID
@@ -892,9 +934,11 @@ Where:
 
 > **IMPORTANT**: By default, if the reference allele file is not specified (or badly formatted), the reference allele will correspond to the sequence named `1_0_0`.
 
-#### 6.5.1.1. Example
+#### 7.5.1.1. Example
 
-The simplest case will be when the input is a single tree and all individuals have the same number of loci. So, let’s suppose we want to run NGSphy, with single gene tree inputmode (`inputmode = 1`). The gene tree is the following (as in [Section 6.2.7. (Single gene-tree file format and labeling)](#627-single-gene-tree-file--format-and-labeling)):
+The simplest case will be when the input is a single tree and all individuals have the same
+number of loci. So, let’s suppose we want to run NGSphy, with single gene tree inputmode (`inputmode = 1`).
+The gene tree is the following (as in [Section 7.2.7. (Single gene-tree file format and labeling)](#727-single-gene-tree-file--format-and-labeling)):
 
 ![FIGURE 11: Reference allele file, gene tree example](img/ngsphy.gene.tree.labeling.png)
 
@@ -906,9 +950,11 @@ Also, we want to generate read counts, with no errors, and we want to use the ge
 1,2,0,1
 ```
 
-## 6.6. [execution] block
+## 7.6. [execution] block
 
-This section define how NGSphy is executed. If the user has access to a computational cluster, the ART commands can be converted into jobs for SGE or SLURM schedulers (see [Section 6.6.2.](#662-cluster-execution-options-sgeslurm)). If desired, ART calls can be made by NGSphy transparently to the user (sequentially or in parallel - multi-threading).
+This section define how NGSphy is executed. If the user has access to a computational cluster, the
+ART commands can be converted into jobs for SGE or SLURM schedulers (see [Section 7.6.2.](#762-cluster-execution-options-sgeslurm)).
+If desired, ART calls can be made by NGSphy transparently to the user (sequentially or in parallel - multi-threading).
 
 ```
 [execution]
@@ -918,10 +964,10 @@ running_times=off
 threads=4
 ```
 
-### 6.6.1. Options
+### 7.6.1. Options
 
 - **`environment`**:
-    - purpose: specify in which environment the ART runs are going to be executed ([more details below]((#662-cluster-execution-options-sgeslurm)))
+    - purpose: specify in which environment the ART runs are going to be executed ([more details below](#762-cluster-execution-options-sgeslurm))
     - type: enumerate (possible environments).
     - values:
         - **bash**: generates a bash file with all the commands used to call ART.
@@ -955,7 +1001,7 @@ threads=4
 - If the value chosen for the option run is wrong and bash is the value of environment, then ART instances will not be run.
 - If the value chosen for the option environment is wrong, behavior will be as if there was no execution section, bash script will be generated and ART instances will not be run.
 
-### 6.6.2. Cluster execution options (SGE,SLURM)
+### 7.6.2. Cluster execution options (SGE,SLURM)
 
 NGSphy can generate job templates for execution in computational clusters running Sun Grid Engine (Gentzsch 2001, Oracle Corp.) or Simple Linux Utility for Resource Management (Yoo et al. 2003, [https://slurm.schedmd.com/](https://slurm.schedmd.com/)).
 
@@ -1018,7 +1064,7 @@ $command
 > **IMPORTANT**: Take into account that the job script files generated by NGSphy are general templates, and that in most cases they will be have to be modified according the the particular cluster environments. It is strongly encouraged to consult the cluster administrator for proper execution.
 
 
-### 6.6.3. Running times file
+### 7.6.3. Running times file
 
 Generated to keep track of the timings for each ART call or each NGS read counts process. File name follows the format:
 ```
@@ -1041,7 +1087,7 @@ repID,locID,indID,inputFile,cpuTime,seed,outputFilePrefix
 - **`seed`**: if the NGS mode needs a seed for the generation of random numbers, it will be here.
 - **`outputFilePrefix`**: prefix of the file generated.
 
-# 7. Output
+# 8. Output
 
 The output of NGSphy will depend on the NGS mode selected (`ngs-read-counts` or `ngs-reads-art`). In both cases, the user will get a detailed log file and a folder structure as:
 
@@ -1058,7 +1104,7 @@ Folder structure include:
 - **ref_alleles**: stores the sequences of the references alleles used for the simulation of read counts.
 - **scripts**: stores all the bash scripts generated.
 
-## 7.1. Alignments
+## 8.1. Alignments
 
 Stores the simulated sequences in FASTA format, both unaligned (`*.FASTA`) and aligned (`*_TRUE.fasta`) together with  [INDELible](http://abacus.gene.ucl.ac.uk/software/indelible/)/[INDELible-NGSphy](http://github.com/merlyescalona/indelible-ngsphy) control file, ancestral sequence, and gene trees.
 
@@ -1077,7 +1123,7 @@ alignments/
 
 > **NOTE**: During the simulation process, the way it is implemented, the anchor sequence in the alignment produced by INDELible might include indels.
 
-## 7.2. Coverage
+## 8.2. Coverage
 
 This folder will contain comma-separated value (CSV) files with the coverage distribution of each individual per replicate. Each file stores a matrix of shape (number of individuals X number of loci) where each cell corresponds to the depth of coverage of the loci for the specific individual. Format of the filename is:
 
@@ -1108,7 +1154,7 @@ coverage/
     ...
 ```
 
-## 7.3. Ind_labels
+## 8.3. Ind_labels
 
 These will store the correspondence between the original sequences and the generated individuals. Each table is a CSV file  named as follows:
 
@@ -1127,7 +1173,7 @@ ind_labels/
     |__NGSphy.1.individuals.csv
 ```
 
-### 7.3.1. Haploid individuals
+### 8.3.1. Haploid individuals
 
 This folder will contain tables with the correspondence between the individual identifier and the corresponding sequence identifier. CSV file format:
 
@@ -1145,7 +1191,7 @@ Where:
 - **`locID`**: identifier of the locus
 - **`geneID`**: identifier of the gene tree tip.
 
-### 7.3.2. Diploid individuals
+### 8.3.2. Diploid individuals
 
 These tables will contain the correspondence between each individual and its two sequences. CSV file format:
 
@@ -1164,7 +1210,7 @@ Where:
 - **`locID`**: identifier of the locus.
 - **`mateID(1&2)`**: identifier of the gene tree tip used for the `1(2)` sequence of the individual.
 
-## 7.4. Individuals
+## 8.4. Individuals
 
 This folder will store the diploid individual sequence files (i.e., `2` sequences for each locus), hierarchically organized within replicates and loci. For example:
 
@@ -1190,7 +1236,7 @@ individuals/
       |__prefix_2_2_ind3.fasta
 ```
 
-## 7.5. Ref_alelles
+## 8.5. Ref_alelles
 
 This folder contains the FASTA files with the reference allele sequences used in the VCF file with the read counts. Folder is structured per replicate. There is a reference allele file per locus. Each file contains a single sequence. The format of each file name:
 ```
@@ -1217,7 +1263,7 @@ ref_alleles/
     ...
 ```
 
-## 7.6. Scripts
+## 8.6. Scripts
 
 This folder will store all the scripts for ART execution, according to the options in the execution block. If we decide to run NGSphy for any cluster environment, we will have the job script and the seed file. If we choose bash as environment and we do not want to execute the ART commands within NGSphy, we would have a single bash script.
 
@@ -1243,13 +1289,13 @@ This folder will store all the scripts for ART execution, according to the optio
 
 Where, **project** will be **NGSphy**, if using any of the single gene tree input modes. Whereas, for the gene-tree distribution input mode, it will be the name of the SimPhy output folder.
 
-## 7.7. NGS mode
+## 8.7. NGS mode
 
 Data will be structured per replicate.
 
-### 7.7.1. NGS reads ART
+### 8.7.1. NGS reads ART
 
-This folder will store the output of ART. It follows the same folder structure of the [individuals folder](#74-individuals), but instead of having FASTA files, it will contain the FASTQ files [and alignment and mapping files (ALN and SAM) if requested ] generated by ART.
+This folder will store the output of ART. It follows the same folder structure of the [individuals folder](#84-individuals), but instead of having FASTA files, it will contain the FASTQ files [and alignment and mapping files (ALN and SAM) if requested ] generated by ART.
 
 ```
 reads/
@@ -1279,7 +1325,7 @@ reads/
 
 > **NOTE:** Independently of the environment chosen and the value of the “runART” option, NGSphy will generate the hierarchical folder structure.
 
-### 7.7.2. NGS read counts
+### 8.7.2. NGS read counts
 
 This folder will store the output obtained from the read count simulation. This folder is structured in `2` sub-folders (with and without sequencing errors), each structured per replicate, and containing as many VCF files as loci.
 
@@ -1309,9 +1355,9 @@ reads
       |__prefix_2_3.VCF
 ```
 
-## 7.8. Other files
+## 8.8. Other files
 
-### 7.8.1. Summary log file
+### 8.8.1. Summary log file
 
 In the output folder there will be a file which contains a summary of the parameters used for the simulation.
 The name of the file will have the format:
@@ -1356,9 +1402,10 @@ Settings:
 		running_times                  :	0
 ```
 
-### 7.8.2. Running times file
+### 8.8.2. Running times file
 
-Stores information related to the time used in each ART run or read-count thread per locus. This file will contain input/output files for each process and its corresponding individual, locus (gene-tree) and replicate (REPID). See more on [Section 6.6.3](#663-running-times-file).
+Stores information related to the time used in each ART run or read-count thread per locus. This file will
+contain input/output files for each process and its corresponding individual, locus (gene-tree) and replicate (REPID). See more on [Section 7.6.3](#763-running-times-file).
 
 Example of the file:
 ```
@@ -1369,7 +1416,7 @@ Example of the file:
 1,1,4,output/individuals/1/01/test_wrapper_1_01_data_4.fasta, 0.013775, 1479977980,output/reads/1/01/test_wrapper_1_01_data_4_R
 ```
 
-### 7.8.3. Debug file
+### 8.8.3. Debug file
 
 For each NGSphy run is optional to get a debug log file. If the `-l/--log` option in the command line is set to `DEBUG`, the file will be generated in the current working directory and under the name:
 
@@ -1391,16 +1438,16 @@ This file stores information of the program execution, at a very detailed level.
 Please verify. Exiting.
 ```
 
-# 8. Additional information
+# 9. Additional information
 
-## 8.1. Motivation
-Advances in sequencing technologies have now made very common that datasets for phylogenomic inference consist of large numbers of loci from multiple species and individuals. The use of next-generation sequencing (NGS) for phylogenomics implies a complex computational pipeline where multiple technical and methodological decisions are necessary that might influence the final tree obtained, from coverage to assembly, mapping, variant calling and/or phasing. In order to assess the influence of these variables, here we introduce NGSphy, an open-source tool for the genome-wide simulation of Illumina reads obtained from thousands of gene families evolving under a common species tree, with multiple haploid and/or diploid individuals per species, where sequencing coverage (depth) heterogeneity can be modelized across individuals and loci, including off-target loci and phylogenetic decay. Moreover, parameter values for the different replicates can be sampled from user-defined statistical distributions.
+## 9.1. Motivation
+Advances in sequencing technologies have now made very common that datasets for phylogenomic inference consist of large numbers of loci from multiple species and individuals. The use of next-generation sequencing (NGS) for phylogenomics implies a complex computational pipeline where multiple technical and methodological decisions are necessary that might influence the final tree obtained, from coverage to assembly, mapping, variant calling and/or phasing. In order to assess the influence of these variables, here we introduce NGSphy, an open-source tool for the genome-wide simulation of Illumina reads obtained from thousands of gene families evolving under a common species tree, with multiple haploid and/or diploid individuals per species, where sequencing coverage (depth) heterogeneity can be modelized across individuals and loci, including off target loci and phylogenetic decay. Moreover, parameter values for the different replicates can be sampled from user-defined statistical distributions.
 
 ![FIGURE 13: Possible analysis pipeline](img/ngsphy.motivation.overview.png)
 
 *FIGURE 13: A possible analysis pipeline for multilocus, multispecies datasets with multiple individuals with the final goal of exploring the sensitivity of species tree inferences to NGS parameterization variation.*
 
-## 8.2. What can be done with NGSphy? The detailed scenarios
+## 9.2. What can be done with NGSphy? The detailed scenarios
 
 With NGSphy you can generate:
 - haploid individuals from gene-tree distributions
@@ -1414,18 +1461,18 @@ With NGSphy you can generate:
     - variation across individuals and/or loci
     - targeted-sequencing effects
     - on/off target loci
-    - on-target loci not captured
+    - on target loci not captured
     - taxon-specific variation
 
-## 8.3. Third-party software involved
+## 9.3. Third-party software involved
 
-### 8.3.1. ART
+### 9.3.1. ART
 
 > Huang W, Li L, Myers JR, and Marth, GT (2012) ART: a next-generation sequencing read simulator. Bioinformatics  28 (4): 593-594
 
 ART (http://www.niehs.nih.gov/research/resources/software/biostatistics/art/) is a set of simulation tools to generate synthetic next-generation sequencing reads. ART simulates sequencing reads by mimicking real sequencing process with empirical error models or quality profiles summarized from large recalibrated sequencing data. ART can also simulate reads using user own read error model or quality profiles. ART supports simulation of single-end, paired-end/mate-pair reads of three major commercial next-generation sequencing platforms: Illumina’s Solexa, Roche’s 454 and Applied Biosystems’ SOLiD. ART can be used to test or benchmark a variety of method or tools for next-generation sequencing data analysis, including read alignment, de novo assembly, SNP and structural variation discovery. ART outputs reads in the FASTQ format, and alignments in the ALN format. ART can also generate alignments in the SAM alignment or UCSC BED file format.
 
-### 8.3.2. INDELible
+### 9.3.2. INDELible
 
 > William Fletcher and Ziheng Yang  (2009) INDELible: A flexible simulator of biological sequence evolution. Molecular Biology and Evolution. 26 (8): 1879–88. doi:10.1093/molbev/msp098
 
@@ -1433,13 +1480,13 @@ INDELible (http://abacus.gene.ucl.ac.uk/software/indelible/) is an application f
 
 Nucleotide simulations may use the general unrestricted model or the general time reversible model and its derivatives, and amino-acid simulations can be conducted using fifteen different empirical rate matrices. Substitution rate heterogeneity can be modelled via the continuous and discrete gamma distributions, with or without a proportion of invariant sites. INDELible can also simulate under non-homogenous and non-stationary conditions where evolutionary models are permitted to change across a phylogeny. Unique among indel simulation programs, INDELible offers the ability to simulate using codon models that exhibit nonsynonymous/synonymous rate ratio heterogeneity among sites and/or lineages.
 
-### 8.3.3. SimPhy
+### 9.3.3. SimPhy
 
 > Diego Mallo, Leonardo De Oliveira Martins and David Posada (2015). SimPhy : Phylogenomic Simulation of Gene, Locus, and Species Trees. Systematic Biology., November, syv082. doi:10.1093/sysbio/syv082
 
 SimPhy (https://github.com/adamallo/simphy) is a program for the simulation of gene family evolution under incomplete lineage sorting (ILS), gene duplication and loss (GDL), replacing horizontal gene transfer (HGT) and gene conversion (GC). SimPhy simulates species, locus and gene trees with different levels of rate heterogeneity, and uses INDELible to evolve nucleotide/codon/aminoacid sequences along the gene trees. The input for SimPhy are the simulation parameter values, which can be fixed or sampled from user-defined statistical distributions. The output consists of sequence alignments and a relational database that facilitate posterior analyses.
 
-## 8.4. NGSphy workflow
+## 9.4. NGSphy workflow
 
 ![FIGURE 14: NGSphy workflow](img/ngsphy.workflow.png)
 
@@ -1455,16 +1502,16 @@ Afterwards, the coverage variation matrices will be computed according to the pa
 For the Illumina reads, program calls out ART, the NGS simulator, with the parameters established in the settings file and generates reads from the previously generated individuals. Resulting files depend on the settings introduced, and they are files related to the execution of  the ART processes (scripts and text files), and the output of such processes (ALN, BAM and/or FASTQ files).
 For read counts, two scenarios are simultaneously computed, with and without errors.
 
-## 8.5. Read count simulation
+## 9.5. Read count simulation
 The read count approach is based on the assumption (Ritz et al., 2011) that the sequencing process is uniform in generating short reads from the target genome, and that the number of reads mapped to a region is expected to be proportional to the number of times the region appears in a DNA sample (Ji and Chen, 2015). Read counts are produced under a user-defined error rate. First, the variable sites (regarding the reference sequences) are identified. Then, coverage for each position is sampled from a Negative Binomial distribution whose mean and overdispersion parameter are the sampled coverage for the specific locus and individual. For diploid individuals, coverage is further splitted among chromosomes with equal probability. Genotype likelihoods for every site are computed as in GATK (McKenna et al 2010) (see also Korneliussen et al. 2014). The output is a set of VCF files, one per locus.
 
-# 9. Getting help
+# 10. Getting help
 
 Most common issues, doubts and questions should be solved by reading this manual. If that is not the case or you find any bug, you can post an issue to this repository for reproducibility purposes, with the following files attached:
 - the settings file
 - `<simphy_project_name>.command` file or the `indelible_control.txt` file.
 
-# 10. Development and testing
+# 11. Development and testing
 
 This software has been developed for Linux/Mac environments and specifically tested under:
 
@@ -1485,7 +1532,7 @@ Dual core Intel Core i5-3427U (-HT-MCP-) cache: 3072 KB
 8GB RAM
 ```
 
-# 10. References
+# 12. References
 
 - Bragg JG, Potter S, Bi K and Moritz, C. (2016). Exon capture phylogenomics: efficacy across scales of divergence. *Molecular ecology resources*, 16(5), 1059-1068.
 - Fletcher W and Yang Z. (2009) INDELible: A flexible simulator of biological sequence evolution. *Molecular Biology and Evolution*. 26 (8): 1879–88.

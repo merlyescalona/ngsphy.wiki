@@ -19,7 +19,7 @@ You will need a NGSphy settings file and the required files according to the inp
 
 [Species-tree scenario]
 - [NGSPhy settings file](Manual#6-the-settings-file)
-- [SimPhy](http://github.com/adamallo/SimPhy) output
+- [SimPhy output](http://github.com/adamallo/SimPhy)
 - [reference allele file](Manual#651-reference-allele-file-optional) (optional)
 
 ## 1.2. Output

@@ -365,24 +365,24 @@ simphy_filter=true
     - purpose: path of the gene tree in [Newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html). There must be a single path and a single tree in the file.
 The name of the file, without extension, must be the same as the name of the tree within the INDELible control file, in the **`[NGSPHYPARTITION]`** option.
     - type: string (path).
-    - format: see specification in [Section 6.2.6. (INDELible control file)](#726-indelible-control-file---ngsphy-version).
+    - format: see specification in [Section 7.2.6. (INDELible control file)](#726-indelible-control-file---ngsphy-version).
 - **`indelible_control_file `**
     - purpose: path for the INDELible control file.
     - type: string (path).
-    - format:  see specification in  [Section 6.2.6. (INDELible control file)](#726-indelible-control-file---ngsphy-version).
+    - format:  see specification in  [Section 7.2.6. (INDELible control file)](#726-indelible-control-file---ngsphy-version).
 
 ### 7.2.3. Single gene tree with an user-defined ancestral sequence
 
 These options are related to the INDELible run with a user-defined ancestral sequence:
 
 - **`gene_tree_file`**
-    - purpose: same as in [Section 6.2.2. (Single gene tree)](#722-single-gene-tree).
+    - purpose: same as in [Section 7.2.2. (Single gene tree)](#722-single-gene-tree).
     - type: string (path).
 - **`ancestral_sequence_file`**
     - purpose: path to the FASTA file that contains the ancestral sequence.
     - type: string (path).
 - **`indelible_control_file`**
-    - purpose: Same as  [Section 6.2.2. (Single gene tree)](#722-single-gene-tree).
+    - purpose: Same as  [Section 7.2.2. (Single gene tree)](#722-single-gene-tree).
     - type: string (path).
 
 ### 7.2.4. Single gene tree with an user-defined anchor sequence
@@ -390,7 +390,7 @@ These options are related to the INDELible run with a user-defined ancestral seq
 These options are related to the INDELible run with a user-defined ancestral sequence:
 
 - **`gene_tree_file`**
-    - purpose: same as in [Section 6.2.2. (Single gene tree)](#722-single-gene-tree).
+    - purpose: same as in [Section 7.2.2. (Single gene tree)](#722-single-gene-tree).
     - type: string (path).
 - **`anchor_sequence_file`**
     - purpose: path to the FASTA file that contains the anchor sequence.
@@ -398,9 +398,9 @@ These options are related to the INDELible run with a user-defined ancestral seq
 - **`anchor_tip_label`**
     - purpose: tip label of the gene tree that corresponds to the tip that will be used as  root.
     - type: string.
-    - format: see specification in the [Section 6.2.7. (Single gene-tree file labeling)](#727-single-gene-tree-file--format-and-labeling).
+    - format: see specification in the [Section 7.2.7. (Single gene-tree file labeling)](#727-single-gene-tree-file--format-and-labeling).
 - **`indelible_control_file`**
-    - purpose: Same as [Section 6.2.2. (Single gene tree)](#722-single-gene-tree).
+    - purpose: Same as [Section 7.2.2. (Single gene tree)](#722-single-gene-tree).
     - type: string (path).
 
 #### 7.2.4.1 Re-rooting process
@@ -410,7 +410,7 @@ the gene tree has to be re-rooted (`anchor_tip_label`), so that simulation can p
 In the example shown in Figure 1, NGSphy would transform the tree on the left into the one on the right, using as anchor tip `2_0_0`.
 The key observation here is that the branch length from node A to tip `2_0_0` has to become zero. Then, the re-rooted tree plus the anchor (known)
 sequence are given to [`indelible-ngsphy`](https://github.com/merlyescalona/indelible-ngsphy), with the INDELible control file (format in
-[Section 6.2.6. (INDELible control file)](#726-indelible-control-file---ngsphy-version)) to simulate the corresponding sequence alignments under  the model from the control file.
+[Section 7.2.6. (INDELible control file)](#726-indelible-control-file---ngsphy-version)) to simulate the corresponding sequence alignments under  the model from the control file.
 
 ![ FIGURE 2: Re-rooting process](img/rerooting.process.png)
 *FIGURE 2: Re-rooting process. Number above branches indicate branch length.*
@@ -425,7 +425,7 @@ sequence are given to [`indelible-ngsphy`](https://github.com/merlyescalona/inde
     - purpose: prefix used in SimPhy's run.
     - type: string.
 - **`simphy_filter [optional]`**
-    - purpose: filter out the replicates that do not satisfy the required ploidy. For the diploid case the number of gene tree tips per species has to be an even number. See more in Section [6.2.8. (Individual assignment)](#728-assignment-of-individuals).
+    - purpose: filter out the replicates that do not satisfy the required ploidy. For the diploid case the number of gene tree tips per species has to be an even number. See more in Section [7.2.8. (Individual assignment)](#728-assignment-of-individuals).
     - type: boolean.
     - value:
         - `0`, `false`, `off`: don’t filter (default).

@@ -6,7 +6,7 @@ potential trade-off between NGS coverage and SNP discovery. In this case we used
 NGSphy to simulate a single sequence alignment from a given gene-tree (Figure 1)
 and from it we generated 100 NGS datasets at different depths of coverage.
 
-![Use case test tree](usecase.test.tree.png)
+![Use case test tree](img/usecase.test.tree.png)
 
 *Figure 1: Gene-tree used for the use case simulation. It represents four species with two individuals per species. Numbers above the branches represent branch lengths, in expected number of substitutions.*
 
@@ -19,7 +19,7 @@ for each level). The detailed settings are shown in Table 1.
 
 
 | **Block**     | **Option**                | **Value**                     |
-| --------------|---------------------------̣|-------------------------------|
+|---------------|---------------------------̣|-------------------------------|
 | general       | path                      | `./output/<coverage>`         |
 |               | output_folder_path        | `NGSphy_test2_<coverage>`     |
 |               | ploidy                    | 1                             |
@@ -50,7 +50,7 @@ sites, showing that SNP recovery increased very rapidly until 10X, when almost a
 variants were called (Figure 2). All raw data and code is available at
 https://www.github.com/merlyescalona/ngsphy/manuscript/supp.material/scripts.
 
-![](usecase.test.snps.png)
+![](img/usecase.test.snps.png)
 
 *Figure 2: Called variants and true positives (mean and Q1/Q3) at different depths of coverage. The true number of SNPs is 386. At 100x and 200x only 1 site (average) is not recovered.*
 

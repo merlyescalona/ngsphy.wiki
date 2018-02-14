@@ -4,8 +4,10 @@ You will need a NGSphy settings file and the required files according to the inp
 - Examples of setting files can be found  [here](https://github.com/merlyescalona/ngsphy/tree/master/data/settings).
 - For installation please go [here](https://github.com/merlyescalona/ngsphy/wiki/Manual#4-installation)
 - For a detailed explanations please search in the [full manual](https://github.com/merlyescalona/ngsphy/wiki/Manual).
-- In the [Wiki](https://github.com/merlyescalona/ngsphy/wiki/) you can you can find tutorials for each of the possible input modes.
-- Validation and use cases experiments are included here [Validation test](https://github.com/merlyescalona/ngsphy/wiki/Validation-test) and here [Use case test](https://github.com/merlyescalona/ngsphy/wiki/Use-case-test).
+- In the [Wiki](https://github.com/merlyescalona/ngsphy/wiki/) you can find:
+    - tutorials for each of the possible input modes
+    - [a validation test](https://github.com/merlyescalona/ngsphy/wiki/Validation-test)
+    - [a use case test](https://github.com/merlyescalona/ngsphy/wiki/Use-case-test)
 
 # 1. Input/output files
 
@@ -75,12 +77,15 @@ You will need a NGSphy settings file and the required files according to the inp
 NGSphy can introduce coverage heterogeneity at three different levels: experiment, individual and locus-wide, according to to user-defined statistical distributions, One can also try to mimic the variation in coverage expected for targeted sequencing, including off-target loci, non-captured loci and taxon-specific effects (more details on [Manual - Section 6.3](Manual#63-coverage-block)). These parameters can be used to recreate different experimental situations:
 
 - **NGS run effects:** where we expect to obtain different coverages for different runs (replicates), and  variation of coverage across individuals and across loci. within single runs.
+
 *[Available for all input/simulation modes]*
 
 - **Targeted sequencing:** where some target loci are not captured (non-capture loci), some are captured with different coverage but were not targeted (off-target loci).
+
 *[Only possible for input mode 4 (gene tree distributions (SimPhy data))]*
 
 - **Taxon-specific effects:** they can be used, for example, to emulate a decay in coverage related to the phylogenetic distance of the species of interest to the reference sequence used to build the target/capture probes.
+
 *[Available for all input/simulation modes]*
 
 # 4. Usage

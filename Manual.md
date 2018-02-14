@@ -44,20 +44,22 @@ If using single gene tree inputs, cite also:
 - [SimPhy](https://github.com/adamallo/SimPhy) output
 - [reference allele file](#751-reference-allele-file) (optional)
 
-## 3.2. Output
-- NGS reads (required for downstream analysis):
+## 3.2. Key output files
+- NGS reads
     - [FASTQ](https://en.wikipedia.org/wiki/FASTQ_format)
     - [ALN](http://meme-suite.org/doc/clustalw-format.html)
     - [BAM](https://samtools.github.io/hts-specs/)
-- read counts:
+- read counts
     - [VCF](https://samtools.github.io/hts-specs/)
-- sequence alignments (required for downstream analysis):
+- sequence alignments
     - [FASTA](https://en.wikipedia.org/wiki/FASTA_format)
-- coverage variation (intermediate files)
+
+## 3.3 Run information files
+- coverage variation
     - [CSV](https://en.wikipedia.org/wiki/Comma-separated_values)
     - plain text
-- log files (intermediate output)
-- bash scripts (intermediate output)
+- log files
+- bash scripts
 
 
 # 4. Coverage heterogeneity

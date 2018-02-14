@@ -5,6 +5,7 @@ You will need a NGSphy settings file and the required files according to the inp
 - For installation please go [here](https://github.com/merlyescalona/ngsphy/wiki/Manual#4-installation)
 - For a detailed explanations please search in the [full manual](https://github.com/merlyescalona/ngsphy/wiki/Manual).
 - In the [Wiki](https://github.com/merlyescalona/ngsphy/wiki/) you can you can find tutorials for each of the possible input modes.
+- Validation and use cases experiments are included here [Validation test](https://github.com/merlyescalona/ngsphy/wiki/Validation-test) and here [Use case test](https://github.com/merlyescalona/ngsphy/wiki/Use-case-test).
 
 # 1. Input/output files
 
@@ -22,19 +23,23 @@ You will need a NGSphy settings file and the required files according to the inp
 - [SimPhy output](http://github.com/adamallo/SimPhy)
 - [reference allele file](Manual#651-reference-allele-file-optional) (optional)
 
-## 1.2. Output
-- NGS reads (required for downstream analysis):
+## 1.2. Key output files
+- NGS reads
     - [FASTQ](https://en.wikipedia.org/wiki/FASTQ_format)
     - [ALN](http://meme-suite.org/doc/clustalw-format.html)
     - [BAM](https://samtools.github.io/hts-specs/)
-- read counts (required for downstream analysis):
+- read counts
     - [VCF](https://samtools.github.io/hts-specs/)
-- sequence alignments (required for downstream analysis):
+- sequence alignments
     - [FASTA](https://en.wikipedia.org/wiki/FASTA_format)
-- coverage variation (intermediate output):
+
+## 1.3 Run information files
+- coverage variation
     - [CSV](https://en.wikipedia.org/wiki/Comma-separated_values)
-- log files (intermediate output)
-- bash scripts (intermediate output)
+    - plain text
+- log files
+- bash scripts
+
 
 
 # 2. Input modes
@@ -65,16 +70,18 @@ You will need a NGSphy settings file and the required files according to the inp
 ![inputmode 4](img/ngsphy.inputmode4.png)
 
 
-# 3. Coverage heterogeneity
+# 3. NGS coverage heterogeneity
 
-NGSphy allows to introduce coverage heterogeneity for three different kind of scenarios, following statistical distributions (more details on [Manual - Section 6.3](Manual#63-coverage-block)):
-- **Experiment coverage:** allows to introduce expected coverage for each replicate, and the variation of coverage across individuals and across loci.
-    - Available for all input/simulation modes.
-- **Targeted sequencing parameters:** allow the user to emulate the variation in depth of coverage that can occur in a targeted-sequencing experiment. These parameters identify the on-target/off-target loci as well as the number of loci that may not be captured.
-    - Only possible for input mode 4 - gene tree distributions (SimPhy data).
-- **Taxon-specific effects:** allows the user to define of coverage variation for specific taxa. It can be used for example to emulate a decay in coverage, related to the phylogenetic distance of the a species to the reference species used to build the target-loci probes.
-    - Available for all input/simulation modes.
+NGSphy can introduce coverage heterogeneity at three different levels: experiment, individual and locus-wide, according to to user-defined statistical distributions, One can also try to mimic the variation in coverage expected for targeted sequencing, including off-target loci, non-captured loci and taxon-specific effects (more details on [Manual - Section 6.3](Manual#63-coverage-block)). These parameters can be used to recreate different experimental situations:
 
+- **NGS run effects:** where we expect to obtain different coverages for different runs (replicates), and  variation of coverage across individuals and across loci. within single runs.
+*[Available for all input/simulation modes]*
+
+- **Targeted sequencing:** where some target loci are not captured (non-capture loci), some are captured with different coverage but were not targeted (off-target loci).
+*[Only possible for input mode 4 (gene tree distributions (SimPhy data))]*
+
+- **Taxon-specific effects:** they can be used, for example, to emulate a decay in coverage related to the phylogenetic distance of the species of interest to the reference sequence used to build the target/capture probes.
+*[Available for all input/simulation modes]*
 
 # 4. Usage
 

@@ -901,7 +901,11 @@ reads or depth of coverage according to the ART option selected.
 
 ## 7.5. [ngs-read-counts] block
 
-Generates a VCF file per locus per replicate, that contains the variable positions, haplotype/genotype and likelihoods.
+NGSphy creates two sets of VCF files (a VCF file per locus per replicate) that contain
+contains the variable positions and their genotype likelihoods calculated
+upon reads with/without sequencing errors. The latter VCF therefore also unveils the true
+genotypes (those with non-zero genotype likelihoods).
+
 
 ```
 [ngs-read-counts]
@@ -1378,7 +1382,9 @@ reads/
 
 ### 8.7.2. NGS read counts
 
-This folder will store the output obtained from the read count simulation. This folder is structured in `2` sub-folders (with and without sequencing errors), each structured per replicate, and containing as many VCF files as loci.
+This folder will store the output obtained from the read count simulation. This folder is structured
+ in `2` sub-folders (with and without sequencing errors), each structured per replicate,
+ and containing as many VCF files as loci.
 
 Sub-folders will be:
 - **`no_error`**: VCF files with the simulated read counts without sequencing error.

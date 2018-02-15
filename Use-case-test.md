@@ -81,7 +81,7 @@ To execute this script it is required to have installed:
     - Where will the output be written
     - The name of the output folder
     - A random seed number
-    - Paths for GATK and PICAR jar packages
+    - Paths for GATK and PICARD jar packages
     - Coverage levels
 2. Organize the data to run the simulation and the analysis, copying
 the setting files, reference sequence and the reference allele file into the

@@ -62,7 +62,7 @@ If using single gene tree inputs, cite also:
 - bash scripts
 
 
-# 4. Coverage heterogeneity
+# 4. NGS coverage heterogeneity
 
 NGSphy allows to introduce coverage heterogeneity for three different kind of scenarios, following statistical distributions (more details on [Manual - Section 7.3](Manual#73-coverage-block)):
 - **Experiment coverage:** allows to introduce expected coverage for each replicate, and the variation of coverage across individuals and across loci.
